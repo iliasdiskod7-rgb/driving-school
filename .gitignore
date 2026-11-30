@@ -1,0 +1,29 @@
+# ---- secrets ----
+.env
+.env.*
+!.env.example
+*.pfx
+secrets.json
+
+# ---- .NET ----
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+*.trx
+coverage*/
+
+# ---- Node / Next.js ----
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+npm-debug.log*
+
+# ---- IDE / OS ----
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store

@@ -1,0 +1,75 @@
+# Local development stack: SQL Server + API + Next.js frontend + Mailpit (fake SMTP).
+# Secrets are read from ./.env (copy .env.example → .env). Nothing secret is committed.
+name: driving-school
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64        # no native arm64 image; runs under Rosetta on Apple Silicon
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?set MSSQL_SA_PASSWORD in .env}
+      MSSQL_PID: Developer
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-1433}:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025"   # web UI
+      - "127.0.0.1:${MAILPIT_SMTP_PORT:-1025}:1025"   # SMTP
+
+  api:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: "Server=db,1433;Database=${DB_NAME:-DrivingSchool};User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Connect Timeout=5"
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:?set JWT_SIGNING_KEY in .env}
+      Cors__AllowedOrigins__0: http://localhost:${WEB_HOST_PORT:-3000}
+      Seed__AdminEmail: ${SEED_ADMIN_EMAIL:-admin@drivingschool.local}
+      Seed__AdminPassword: ${SEED_ADMIN_PASSWORD:-}
+      Seed__DemoPassword: ${SEED_DEMO_PASSWORD:-}
+      App__FrontendUrl: http://localhost:${WEB_HOST_PORT:-3000}
+      Smtp__Host: mailpit
+      # Only the Next.js container may set X-Forwarded-For (fixed IP below)
+      ForwardedHeaders__KnownProxies__0: 172.28.0.10
+      Smtp__Port: "1025"
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-5080}:8080"
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        # Next.js proxies /api/* to this address (baked into the rewrites at build time)
+        API_INTERNAL_URL: http://api:8080
+    depends_on:
+      - api
+    networks:
+      default:
+        ipv4_address: 172.28.0.10
+    environment:
+      API_INTERNAL_URL: http://api:8080
+      NEXT_PUBLIC_SITE_URL: http://localhost:${WEB_HOST_PORT:-3000}
+    ports:
+      - "127.0.0.1:${WEB_HOST_PORT:-3000}:3000"
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  mssql-data:

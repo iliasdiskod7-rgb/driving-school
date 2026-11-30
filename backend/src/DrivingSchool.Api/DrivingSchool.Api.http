@@ -1,0 +1,8 @@
+# Quick manual requests (VS Code REST Client / Rider / VS).
+@host = http://localhost:5080
+
+GET {{host}}/health
+
+###
+GET {{host}}/api/license-categories
+Accept-Language: el

@@ -1,0 +1,610 @@
+{
+  "Common": {
+    "siteName": "Horizon",
+    "siteTagline": "Driving School",
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "learnMore": "Learn more",
+    "from": "from",
+    "backHome": "Back to home",
+    "temporaryContent": "Temporary content"
+  },
+  "Nav": {
+    "home": "Home",
+    "about": "About us",
+    "licenses": "Licences",
+    "pricing": "Pricing",
+    "blog": "News",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "preRegistration": "Pre-register",
+    "login": "Sign in",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "Home": {
+    "meta": {
+      "title": "Horizon Driving School | Get your licence with confidence",
+      "description": "Driving lessons for every licence category. Experienced instructors, modern vehicles and online theory tests."
+    },
+    "hero": {
+      "badge": "Enrolment open for the new course cycle",
+      "titleStart": "Get your licence",
+      "titleHighlight": "with confidence",
+      "subtitle": "Learn to drive with patient instructors, modern vehicles and a schedule that fits your life. From your first theory class to exam day, we're with you.",
+      "ctaPrimary": "Pre-register",
+      "ctaSecondary": "See licences",
+      "rating": "4.9/5 from 600+ reviews",
+      "floatingPass": "Pass rate",
+      "floatingNext": "Next lesson",
+      "floatingNextValue": "Today, 5:30 pm"
+    },
+    "stats": {
+      "years": "years of experience",
+      "students": "graduates",
+      "passRate": "first-time pass rate",
+      "instructors": "certified instructors"
+    },
+    "categories": {
+      "eyebrow": "Licence categories",
+      "title": "A licence for every road",
+      "subtitle": "From mopeds to buses: pick a category to see requirements, lessons and cost.",
+      "minAge": "from age {age}",
+      "viewAll": "All categories"
+    },
+    "features": {
+      "eyebrow": "Why us",
+      "title": "Everything you need to pass",
+      "items": {
+        "vehicles": {
+          "title": "Modern vehicles",
+          "text": "New, safe cars and motorcycles, manual or automatic."
+        },
+        "schedule": {
+          "title": "Flexible schedule",
+          "text": "Book and cancel lessons online, whenever it suits you."
+        },
+        "theory": {
+          "title": "Online theory tests",
+          "text": "Practise real exam questions on desktop or mobile with instant feedback."
+        },
+        "instructors": {
+          "title": "Experienced instructors",
+          "text": "Patient teachers who adapt to your pace."
+        },
+        "pricing": {
+          "title": "Transparent pricing",
+          "text": "Clear packages with no hidden fees, instalments available."
+        },
+        "support": {
+          "title": "All the way to the exam",
+          "text": "We prepare you and accompany you on exam day."
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title": "From sign-up to licence in 4 steps",
+      "items": {
+        "register": {
+          "title": "Pre-register",
+          "text": "Fill in the form and we'll call you to plan the next steps."
+        },
+        "theory": {
+          "title": "Theory",
+          "text": "Attend classes and practise with online tests."
+        },
+        "practice": {
+          "title": "Practice",
+          "text": "Drive with your instructor in real traffic."
+        },
+        "exam": {
+          "title": "Exam",
+          "text": "Pass your exam and get your licence."
+        }
+      }
+    },
+    "testimonials": {
+      "eyebrow": "What our students say",
+      "title": "Over 5,000 happy drivers",
+      "items": [
+        {
+          "name": "Maria K.",
+          "category": "Licence B",
+          "text": "I was really nervous, but my instructor was incredibly patient. Passed first time!"
+        },
+        {
+          "name": "Nikos P.",
+          "category": "Licence A2",
+          "text": "Great organisation and excellent bikes. Booking lessons online is a big help."
+        },
+        {
+          "name": "Eleni D.",
+          "category": "Licence B",
+          "text": "The theory tests on my phone were a lifesaver. I did them on the bus every day."
+        },
+        {
+          "name": "Giorgos M.",
+          "category": "Licence C",
+          "text": "Professional from start to finish. Highly recommended."
+        },
+        {
+          "name": "Sofia A.",
+          "category": "Licence AM",
+          "text": "Got my moped licence at 16 without any stress. Thank you!"
+        },
+        {
+          "name": "Dimitris L.",
+          "category": "Licence BE",
+          "text": "Fast, clear process. They explained everything from day one."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ready to take the wheel?",
+      "text": "Pre-register in under 2 minutes. No commitment, we'll call you.",
+      "button": "Get started",
+      "call": "or call {phone}"
+    }
+  },
+  "Footer": {
+    "about": "A driving school with decades of experience. We teach you to drive safely and confidently.",
+    "linksTitle": "Links",
+    "contactTitle": "Contact",
+    "hoursTitle": "Opening hours",
+    "rights": "All rights reserved."
+  },
+  "Licenses": {
+    "meta": {
+      "title": "Licence categories | Horizon",
+      "description": "Every driving licence category: AM, A1, A2, A, B, BE, C, CE, D. Requirements, lessons and prices."
+    },
+    "eyebrow": "Licences",
+    "title": "Find the licence that fits you",
+    "subtitle": "From your first moped to a professional bus. See requirements, lessons and cost for every category.",
+    "filters": {
+      "all": "All",
+      "moto": "Motorcycles",
+      "car": "Car",
+      "pro": "Professional"
+    },
+    "minAge": "From age {age}",
+    "theory": "{count} theory",
+    "practical": "{count} practical",
+    "details": "Details",
+    "helpTitle": "Not sure which licence you need?",
+    "helpText": "Tell us what you want to drive and we'll guide you for free.",
+    "helpButton": "Contact us"
+  },
+  "LicenseDetails": {
+    "minAge": "Minimum age",
+    "years": "{age} years",
+    "theoryLessons": "Theory lessons",
+    "practicalLessons": "Practical lessons",
+    "startingPrice": "Price from",
+    "aboutTitle": "What this licence covers",
+    "requirementsTitle": "What you need",
+    "requirements": [
+      "ID card or passport",
+      "Tax number and social security number",
+      "Medical certificates from a GP and an ophthalmologist",
+      "4 recent passport-style photos"
+    ],
+    "processTitle": "Your journey",
+    "process": [
+      {
+        "title": "Enrolment",
+        "text": "We collect your documents and file the application for you."
+      },
+      {
+        "title": "Theory",
+        "text": "Classroom lessons and online practice tests."
+      },
+      {
+        "title": "Practice",
+        "text": "Driving lessons with your instructor."
+      },
+      {
+        "title": "Exams",
+        "text": "We accompany you to the theory and practical exams."
+      }
+    ],
+    "packagesTitle": "Lesson packages",
+    "packagesSubtitle": "Pick the package that matches your pace.",
+    "noPackages": "Packages for this category are coming soon. Contact us for a quote.",
+    "otherTitle": "Other categories",
+    "ctaTitle": "Start your {code} licence today",
+    "ctaText": "Pre-register and we'll call you about all the next steps.",
+    "ctaButton": "Pre-register for {code}"
+  },
+  "Packages": {
+    "popular": "Popular",
+    "theory": "{count} theory lessons",
+    "practical": "{count} practical lessons",
+    "onlineTests": "Online theory tests",
+    "examSupport": "Exam-day support",
+    "choose": "Choose package",
+    "oneOff": "one-off"
+  },
+  "Pricing": {
+    "meta": {
+      "title": "Pricing | Horizon",
+      "description": "Lesson packages and prices for every licence category, with instalments available."
+    },
+    "eyebrow": "Pricing",
+    "title": "Clear prices, no surprises",
+    "subtitle": "Pick a category to see the available packages. All can be paid in instalments.",
+    "chooseCategory": "Licence category",
+    "includedTitle": "Every package includes",
+    "included": [
+      "Handling of all paperwork and applications",
+      "Access to the online theory test platform",
+      "Online lesson booking and cancellation",
+      "Use of the school vehicle for the exam"
+    ],
+    "payment": {
+      "installments": {
+        "title": "Interest-free instalments",
+        "text": "Spread the cost with no extra charge."
+      },
+      "methods": {
+        "title": "Pay your way",
+        "text": "Cash, card or bank transfer."
+      },
+      "noHidden": {
+        "title": "No hidden fees",
+        "text": "You know what you pay from day one."
+      }
+    },
+    "note": "Prices are indicative and do not include Ministry of Transport exam fees.",
+    "faqTeaser": "Questions about payments?",
+    "faqLink": "Read the FAQ"
+  },
+  "About": {
+    "meta": {
+      "title": "About us | Horizon",
+      "description": "Meet Horizon driving school: our story, our instructors and our fleet."
+    },
+    "eyebrow": "About us",
+    "title": "Teaching people to drive safely since 2000",
+    "subtitle": "A family-run school that grew together with its students.",
+    "storyTitle": "Our story",
+    "storyP1": "We started with one car and one belief: good drivers aren't made in a hurry. Today we've trained thousands of drivers across every category.",
+    "storyP2": "We combine decades of experience with modern tools: online theory tests, online lesson booking and constant updates on your progress.",
+    "valuesTitle": "Our values",
+    "values": {
+      "safety": {
+        "title": "Safety first",
+        "text": "We don't just teach you to pass an exam, we teach you to drive well for life."
+      },
+      "patience": {
+        "title": "Patience",
+        "text": "Every student learns at their own pace. We respect that."
+      },
+      "results": {
+        "title": "Results",
+        "text": "A 94% first-time pass rate speaks for itself."
+      }
+    },
+    "timelineTitle": "Our journey",
+    "timeline": [
+      {
+        "year": "2000",
+        "title": "First steps",
+        "text": "The school opens with one car and one instructor."
+      },
+      {
+        "year": "2008",
+        "title": "Motorcycles",
+        "text": "We add categories A1, A2 and A."
+      },
+      {
+        "year": "2016",
+        "title": "Professional licences",
+        "text": "Truck and bus training begins."
+      },
+      {
+        "year": "2026",
+        "title": "Digital school",
+        "text": "Online tests, bookings and progress tracking."
+      }
+    ],
+    "teamTitle": "Our team",
+    "teamSubtitle": "Certified instructors with patience and passion.",
+    "team": [
+      {
+        "name": "Giannis P.",
+        "role": "Founder & instructor",
+        "specialty": "Categories B, C, D"
+      },
+      {
+        "name": "Katerina M.",
+        "role": "Instructor",
+        "specialty": "Category B, automatic"
+      },
+      {
+        "name": "Alexis S.",
+        "role": "Instructor",
+        "specialty": "Motorcycles AM–A"
+      },
+      {
+        "name": "Despoina L.",
+        "role": "Front office",
+        "specialty": "Enrolment & paperwork"
+      }
+    ],
+    "fleetTitle": "Our fleet",
+    "fleet": {
+      "cars": "Cars",
+      "motorcycles": "Motorcycles",
+      "trucks": "Trucks",
+      "buses": "Buses"
+    },
+    "ctaTitle": "Become our next driver",
+    "ctaText": "Come and meet us, or pre-register online.",
+    "ctaButton": "Pre-register"
+  },
+  "Faq": {
+    "meta": {
+      "title": "FAQ | Horizon",
+      "description": "Answers to common questions about licences, lessons, exams and payments."
+    },
+    "eyebrow": "FAQ",
+    "title": "How can we help?",
+    "subtitle": "Quick answers about licences, lessons, exams and payments.",
+    "searchPlaceholder": "Search questions…",
+    "searchLabel": "Search",
+    "all": "All",
+    "noResults": "No questions found",
+    "noResultsHint": "Try another word or ask us directly.",
+    "stillTitle": "Didn't find your answer?",
+    "stillText": "Our team usually replies the same day.",
+    "stillButton": "Send us a message"
+  },
+  "Contact": {
+    "meta": {
+      "title": "Contact | Horizon",
+      "description": "Contact Horizon driving school: phone, email, address and contact form."
+    },
+    "eyebrow": "Contact",
+    "title": "Talk to us",
+    "subtitle": "Drop by, give us a call or send a message. We'd love to help.",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Opening hours",
+    "formTitle": "Send us a message",
+    "formSubtitle": "We usually reply within a few hours.",
+    "directions": "Get directions"
+  },
+  "Form": {
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "subject": "Subject",
+    "message": "Message",
+    "optional": "optional",
+    "consent": "I agree that the school may process my details in order to contact me.",
+    "submit": "Send",
+    "submitting": "Sending…",
+    "successTitle": "Message sent!",
+    "successText": "Thank you. We'll get back to you soon.",
+    "sendAnother": "New message",
+    "errorGeneric": "Something went wrong. Please try again shortly.",
+    "errorRateLimit": "Too many submissions. Please try again in a minute.",
+    "errors": {
+      "required": "Required field",
+      "email": "Invalid email",
+      "phone": "Invalid phone number",
+      "minMessage": "At least 10 characters",
+      "consent": "Your consent is required",
+      "invalid": "Invalid value"
+    }
+  },
+  "PreRegistration": {
+    "meta": {
+      "title": "Pre-registration | Horizon",
+      "description": "Pre-register online in under 2 minutes. No commitment."
+    },
+    "eyebrow": "Pre-registration",
+    "title": "Get started in under 2 minutes",
+    "subtitle": "No commitment. Fill in your details and we'll call you.",
+    "steps": {
+      "category": "Category",
+      "details": "Details",
+      "preferences": "Contact"
+    },
+    "stepOf": "Step {current} of {total}",
+    "chooseCategory": "Which licence are you interested in?",
+    "detailsTitle": "How can we reach you?",
+    "preferencesTitle": "When should we call?",
+    "next": "Continue",
+    "back": "Back",
+    "submit": "Complete pre-registration",
+    "times": {
+      "morning": "Morning",
+      "noon": "Midday",
+      "afternoon": "Afternoon",
+      "any": "Any time"
+    },
+    "messageLabel": "Anything we should know?",
+    "messagePlaceholder": "e.g. I already hold a B licence, I prefer automatic…",
+    "summary": "Summary",
+    "whatNextTitle": "What happens next?",
+    "whatNext": [
+      "We call you at your preferred time",
+      "We explain documents and cost",
+      "We book your first lesson together"
+    ],
+    "successTitle": "You're pre-registered!",
+    "successText": "We'll call you soon about your {code} licence. We can't wait to get started!",
+    "successBack": "Back to home",
+    "errors": {
+      "category": "Pick a category to continue"
+    }
+  },
+  "Blog": {
+    "meta": {
+      "title": "News & articles | Horizon",
+      "description": "News, driving tips and exam updates from Horizon driving school."
+    },
+    "eyebrow": "News",
+    "title": "News & tips",
+    "subtitle": "Exam updates, driving tips and what's new at the school.",
+    "readMore": "Read more",
+    "minRead": "{min} min read",
+    "featured": "Featured",
+    "back": "All articles",
+    "related": "Read next"
+  },
+  "Errors": {
+    "notFoundTitle": "We took a wrong turn",
+    "notFoundText": "The page you're looking for doesn't exist or has moved.",
+    "errorTitle": "Something went wrong",
+    "errorText": "We couldn't load this page. Please try again shortly.",
+    "retry": "Try again"
+  },
+  "Auth": {
+    "panelTitle": "Your journey to a licence, all in one place.",
+    "panelText": "Book lessons, take theory tests and track your progress from any device.",
+    "panelPoints": [
+      "Book and cancel lessons online",
+      "Theory tests with instant feedback",
+      "Progress and payments at a glance"
+    ],
+    "backToSite": "Back to site",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "login": {
+      "metaTitle": "Sign in | Horizon",
+      "title": "Welcome back",
+      "subtitle": "Sign in to pick up where you left off.",
+      "forgot": "Forgot your password?",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "noAccount": "Don't have an account?",
+      "register": "Create one",
+      "invalid": "Wrong email or password."
+    },
+    "register": {
+      "metaTitle": "Sign up | Horizon",
+      "title": "Create your account",
+      "subtitle": "It only takes a few seconds.",
+      "terms": "I accept the terms of use and the privacy policy.",
+      "submit": "Create account",
+      "submitting": "Creating…",
+      "haveAccount": "Already have an account?",
+      "login": "Sign in",
+      "emailTaken": "An account with this email already exists."
+    },
+    "strength": {
+      "label": "Password strength",
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong",
+      "rules": "At least 8 characters, an upper-case letter, a lower-case letter and a digit."
+    },
+    "forgot": {
+      "metaTitle": "Forgot password | Horizon",
+      "title": "Forgot your password?",
+      "subtitle": "Enter your email and we'll send you a reset link.",
+      "submit": "Send link",
+      "submitting": "Sending…",
+      "sentTitle": "Check your email",
+      "sentText": "If an account exists for {email}, you'll receive a reset link in a few minutes.",
+      "backToLogin": "Back to sign in"
+    },
+    "reset": {
+      "metaTitle": "New password | Horizon",
+      "title": "Set a new password",
+      "subtitle": "Choose a strong password you don't use anywhere else.",
+      "submit": "Save password",
+      "submitting": "Saving…",
+      "doneTitle": "Password changed!",
+      "doneText": "You can now sign in with your new password.",
+      "invalidLink": "This link is invalid or has expired. Request a new one.",
+      "requestNew": "Request a new link"
+    },
+    "errors": {
+      "required": "Required field",
+      "email": "Invalid email",
+      "phone": "Invalid phone number",
+      "weakPassword": "Password doesn't meet the requirements",
+      "mismatch": "Passwords don't match",
+      "terms": "You must accept the terms",
+      "rateLimit": "Too many attempts. Try again in a minute.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "Account": {
+    "myAccount": "My account",
+    "logout": "Sign out",
+    "menu": "Account menu",
+    "roles": {
+      "Admin": "Administrator",
+      "Instructor": "Instructor",
+      "Student": "Student"
+    }
+  },
+  "Dashboard": {
+    "backToSite": "To site",
+    "greeting": "Hi, {name}!",
+    "comingSoon": "Coming soon",
+    "comingSoonText": "We're working on this section. It will be available very soon.",
+    "student": {
+      "subtitle": "This is your student area. From here you'll manage your whole journey to a licence.",
+      "nav": {
+        "home": "Home",
+        "profile": "Profile",
+        "progress": "Progress",
+        "appointments": "Appointments",
+        "theoryTests": "Theory tests",
+        "payments": "Payments"
+      }
+    },
+    "instructor": {
+      "subtitle": "This is your instructor area. Here you'll see your schedule and keep lesson notes.",
+      "nav": {
+        "home": "Schedule"
+      }
+    },
+    "admin": {
+      "subtitle": "School administration dashboard.",
+      "nav": {
+        "home": "Dashboard",
+        "messages": "Messages",
+        "students": "Students",
+        "instructors": "Instructors",
+        "vehicles": "Vehicles",
+        "categories": "Categories",
+        "packages": "Packages",
+        "appointments": "Appointments",
+        "posts": "Articles",
+        "faqs": "FAQ",
+        "theoryTests": "Theory tests"
+      }
+    },
+    "descriptions": {
+      "profile": "Account and contact details",
+      "progress": "Theory and practical lessons",
+      "appointments": "Book or cancel lessons",
+      "theoryTests": "Practice tests and exam questions",
+      "payments": "History and balance",
+      "messages": "Contact messages and pre-registrations",
+      "students": "Student accounts and progress",
+      "instructors": "Team and availability",
+      "vehicles": "Fleet and maintenance",
+      "categories": "Licence categories",
+      "packages": "Packages and prices",
+      "posts": "News and articles",
+      "faqs": "Frequently asked questions"
+    }
+  }
+}

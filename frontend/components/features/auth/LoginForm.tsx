@@ -73,19 +73,19 @@ export function LoginForm({ next }: { next?: string }) {
           error={errors.password}
         />
         <div className="mt-2 text-right">
-          <Link href="/forgot-password" className="text-sm font-semibold text-brand-700 hover:text-brand-800 hover:underline">
+          <Link href="/forgot-password" className="text-sm font-semibold text-gold-600 transition-colors hover:text-night">
             {t("login.forgot")}
           </Link>
         </div>
       </div>
-      <Button type="submit" size="lg" disabled={busy} className="w-full">
+      <Button type="submit" variant="night" size="lg" disabled={busy} className="w-full">
         {busy ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : null}
         {busy ? t("login.submitting") : t("login.submit")}
         {!busy && <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden />}
       </Button>
       <p className="text-center text-sm text-ink-muted">
         {t("login.noAccount")}{" "}
-        <Link href={next ? { pathname: "/register", query: { next } } : "/register"} className="font-semibold text-brand-700 hover:underline">
+        <Link href={next ? { pathname: "/register", query: { next } } : "/register"} className="font-semibold text-night underline decoration-gold-400 decoration-1 underline-offset-4 transition-colors hover:text-gold-600">
           {t("login.register")}
         </Link>
       </p>

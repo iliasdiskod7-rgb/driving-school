@@ -35,6 +35,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     {
         // All money amounts: decimal(10,2).
         configurationBuilder.Properties<decimal>().HavePrecision(10, 2);
+        // Every DateTime is UTC (stored and read back as such).
+        configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

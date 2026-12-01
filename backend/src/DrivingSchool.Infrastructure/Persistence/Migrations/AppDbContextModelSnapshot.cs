@@ -69,9 +69,13 @@ namespace DrivingSchool.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("VehicleId");
 
-                    b.HasIndex("InstructorId", "StartsAt");
+                    b.HasIndex("InstructorId", "StartsAt")
+                        .IsUnique()
+                        .HasFilter("[Status] <> 'Cancelled'");
 
-                    b.HasIndex("StudentId", "StartsAt");
+                    b.HasIndex("StudentId", "StartsAt")
+                        .IsUnique()
+                        .HasFilter("[Status] <> 'Cancelled'");
 
                     b.ToTable("Appointments");
                 });

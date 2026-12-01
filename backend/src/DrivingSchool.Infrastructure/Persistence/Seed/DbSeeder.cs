@@ -67,7 +67,11 @@ public static class DbSeeder
         }
 
         if (!string.IsNullOrWhiteSpace(settings.DemoPassword))
+        {
             await SeedDemoUsersAsync(db, hasher, settings.DemoPassword, logger, ct);
+            await db.SaveChangesAsync(ct);
+            await SeedDemoJourneyAsync(db, logger, ct);
+        }
 
         await db.SaveChangesAsync(ct);
     }
@@ -97,6 +101,89 @@ public static class DbSeeder
             });
             logger.LogInformation("Seeded demo instructor {Email}", instructorEmail);
         }
+    }
+
+    /// <summary>Dev-only: gives the demo student a realistic journey (B "Complete" package, completed theory/practical
+    /// lessons with instructor notes, two upcoming bookings, two payments) so the student area has data to show.</summary>
+    private static async Task SeedDemoJourneyAsync(AppDbContext db, ILogger logger, CancellationToken ct)
+    {
+        var student = await db.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.User.Email == "student@drivingschool.local", ct);
+        var instructor = await db.Instructors.Include(i => i.User).Include(i => i.QualifiedCategories)
+            .FirstOrDefaultAsync(i => i.User.Email == "instructor@drivingschool.local", ct);
+        if (student is null || instructor is null || await db.Enrollments.AnyAsync(e => e.StudentId == student.Id, ct)) return;
+
+        var categoryB = await db.LicenseCategories.FirstAsync(c => c.Code == LicenseCategoryCode.B, ct);
+        var package = await db.CoursePackages.Where(p => p.LicenseCategoryId == categoryB.Id).OrderBy(p => p.DisplayOrder).Skip(1).FirstOrDefaultAsync(ct)
+                      ?? await db.CoursePackages.FirstAsync(p => p.LicenseCategoryId == categoryB.Id, ct);
+
+        if (instructor.QualifiedCategories.All(c => c.Id != categoryB.Id)) instructor.QualifiedCategories.Add(categoryB);
+
+        var vehicle = await db.Vehicles.FirstOrDefaultAsync(v => v.LicenseCategoryId == categoryB.Id, ct);
+        if (vehicle is null)
+        {
+            vehicle = new Vehicle { PlateNumber = "ΙΚΑ-1024", Make = "Toyota", Model = "Yaris", Year = 2024, Transmission = TransmissionType.Manual, LicenseCategoryId = categoryB.Id };
+            db.Vehicles.Add(vehicle);
+        }
+
+        var today = Application.Features.StudentPortal.LessonSchedule.LocalDate(DateTime.UtcNow);
+        DateTime At(int dayOffset, int hour)
+        {
+            var d = today.AddDays(dayOffset);
+            if (d.DayOfWeek == DayOfWeek.Sunday) d = d.AddDays(dayOffset < 0 ? -1 : 1);
+            return Application.Features.StudentPortal.LessonSchedule.ToUtc(d, hour);
+        }
+
+        var enrollment = new Enrollment
+        {
+            StudentId = student.Id, CoursePackageId = package.Id, AgreedPrice = package.Price,
+            EnrolledAt = DateTime.UtcNow.AddDays(-50), Status = EnrollmentStatus.Active,
+        };
+        db.Enrollments.Add(enrollment);
+
+        string[] topics = ["Σήμανση και πινακίδες", "Προτεραιότητα", "Όρια ταχύτητας", "Προσπέραση", "Στάθμευση", "Φώτα και ορατότητα", "Οδήγηση στη βροχή",
+                           "Πρώτες βοήθειες", "Αυτοκινητόδρομοι", "Κυκλικοί κόμβοι", "Πεζοί και ποδηλάτες", "Αλκοόλ και κόπωση", "Οικολογική οδήγηση", "Επανάληψη"];
+        for (var i = 0; i < topics.Length; i++)
+            db.Lessons.Add(new Lesson { Enrollment = enrollment, InstructorId = instructor.Id, Type = LessonType.Theory, StartsAt = At(-46 + i * 2, 18), IsCompleted = true, Topic = topics[i] });
+
+        string[] notes =
+        [
+            "Πρώτη επαφή με το αυτοκίνητο: ρυθμίσεις θέσης, καθρέπτες, εκκίνηση. Πολύ καλή αρχή.",
+            "Αλλαγές ταχυτήτων σε ήσυχο δρόμο. Λίγο βιαστικός ο συμπλέκτης στην 1η.",
+            "Στροφές και φλας. Θυμήσου τον έλεγχο του τυφλού σημείου.",
+            "Οδήγηση στην πόλη με κίνηση. Καλή ψυχραιμία.",
+            "Εκκίνηση σε ανηφόρα. Χρειάζεται λίγη ακόμα εξάσκηση.",
+            "Κυκλικοί κόμβοι και προτεραιότητες. Πολύ σωστές αποφάσεις.",
+            "Παράλληλο παρκάρισμα: 2 στις 4 προσπάθειες σωστές.",
+            "Λεωφόροι και αλλαγές λωρίδας. Άψογος έλεγχος καθρεπτών.",
+            "Παρκάρισμα και ελιγμοί: σημαντική βελτίωση!",
+        ];
+        for (var i = 0; i < notes.Length; i++)
+        {
+            var start = At(-27 + i * 3, 17);
+            var appt = new Appointment
+            {
+                StudentId = student.Id, InstructorId = instructor.Id, Vehicle = vehicle,
+                StartsAt = start, EndsAt = start.AddMinutes(45), Status = AppointmentStatus.Completed,
+            };
+            db.Appointments.Add(appt);
+            db.Lessons.Add(new Lesson { Enrollment = enrollment, InstructorId = instructor.Id, Appointment = appt, Type = LessonType.Practical, StartsAt = start, IsCompleted = true, InstructorNotes = notes[i] });
+        }
+
+        foreach (var (days, hour) in new[] { (3, 17), (8, 10) })
+        {
+            var start = At(days, hour);
+            db.Appointments.Add(new Appointment
+            {
+                StudentId = student.Id, InstructorId = instructor.Id, Vehicle = vehicle,
+                StartsAt = start, EndsAt = start.AddMinutes(45), Status = AppointmentStatus.Confirmed,
+            });
+        }
+
+        db.Payments.Add(new Payment { Enrollment = enrollment, StudentId = student.Id, Amount = 300m, PaidAt = DateTime.UtcNow.AddDays(-48), Method = PaymentMethod.Card, Reference = "POS-48211" });
+        db.Payments.Add(new Payment { Enrollment = enrollment, StudentId = student.Id, Amount = 200m, PaidAt = DateTime.UtcNow.AddDays(-12), Method = PaymentMethod.Cash });
+
+        await db.SaveChangesAsync(ct);
+        logger.LogInformation("Seeded demo student journey");
     }
 
     private static IEnumerable<LicenseCategory> Categories()

@@ -1,14 +1,14 @@
 "use client";
-// 3-step pre-registration wizard → POST /api/contact-messages/pre-registration.
-// Step 1: licence category · Step 2: contact details · Step 3: call time, note, consent.
+// Luxe 3-step pre-registration wizard → POST /api/contact-messages/pre-registration.
+// Step 1: licence category (photo cards) · Step 2: contact details · Step 3: call time, note, consent.
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Loader2, Mail, Phone, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Loader2, Mail, Phone, User } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Checkbox, Honeypot, TextArea, TextField } from "@/components/ui/Field";
-import { VehicleIcon } from "@/components/ui/VehicleIcon";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { ApiError } from "@/lib/api/client";
-import { vehicleFor } from "@/lib/content/licenses";
+import { licenseImageKey } from "@/lib/content/images";
 import { emailPattern, phonePattern, type FieldErrors } from "@/lib/forms";
 import { cn } from "@/lib/utils/cn";
 import { submitPreRegistration } from "@/services/contact.service";
@@ -16,6 +16,7 @@ import type { LicenseCategory } from "@/types";
 
 type Key = "category" | "fullName" | "email" | "phoneNumber" | "consentGiven";
 const times = ["morning", "noon", "afternoon", "any"] as const;
+const shortName = (name: string) => name.replace(/\s*\([^)]*\)$/, "");
 
 export function PreRegistrationForm({ categories, initialSlug }: { categories: LicenseCategory[]; initialSlug?: string }) {
   const t = useTranslations("PreRegistration");
@@ -107,65 +108,57 @@ export function PreRegistrationForm({ categories, initialSlug }: { categories: L
 
   if (status === "sent") {
     return (
-      <div className="relative overflow-hidden py-14 text-center animate-[fade-in_500ms_ease-out]">
-        {/* confetti */}
+      <div className="relative overflow-hidden py-16 text-center animate-[fade-in_600ms_ease-out]">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          {Array.from({ length: 18 }).map((_, i) => (
+          {Array.from({ length: 22 }).map((_, i) => (
             <span
               key={i}
-              className="absolute top-0 h-2.5 w-1.5 rounded-sm animate-[confetti_2.4s_ease-in_forwards]"
-              style={{
-                left: `${(i * 37) % 100}%`,
-                backgroundColor: ["#2550e9", "#fbbf24", "#22c55e", "#f43f5e"][i % 4],
-                animationDelay: `${(i % 6) * 120}ms`,
-              }}
+              className="absolute top-0 h-2.5 w-1 rounded-sm animate-[confetti_2.8s_ease-in_forwards]"
+              style={{ left: `${(i * 37) % 100}%`, backgroundColor: ["#c9a96e", "#eadbb8", "#0b1124", "#b8935a"][i % 4], animationDelay: `${(i % 7) * 110}ms` }}
             />
           ))}
         </div>
         <span className="relative mx-auto grid h-24 w-24 place-items-center">
-          <span className="absolute inset-0 animate-pulse-ring rounded-full bg-emerald-400" />
-          <span className="relative grid h-24 w-24 place-items-center rounded-full bg-emerald-500 text-white shadow-xl shadow-emerald-500/30">
-            <CheckCircle2 className="h-12 w-12" aria-hidden />
+          <span className="absolute inset-0 animate-pulse-ring rounded-full bg-gold-300" />
+          <span className="relative grid h-24 w-24 place-items-center rounded-full bg-night text-gold-300 shadow-2xl ring-1 ring-gold-400/50">
+            <Check className="h-10 w-10" strokeWidth={1.5} aria-hidden />
           </span>
         </span>
-        <h2 className="mt-8 text-3xl font-extrabold text-ink">{t("successTitle")}</h2>
-        <p className="mx-auto mt-3 max-w-md text-lg text-ink-muted">{t("successText", { code: selected?.code ?? "" })}</p>
-        <ButtonLink href="/" variant="outline" size="lg" className="mt-8">
+        <h2 className="mt-10 font-display text-4xl font-medium text-night">{t("successTitle")}</h2>
+        <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-ink-muted">{t("successText", { code: selected?.code ?? "" })}</p>
+        <ButtonLink href="/" variant="night" size="lg" className="mt-10">
           {t("successBack")}
         </ButtonLink>
       </div>
     );
   }
 
-  const anim = dir === "fwd" ? "animate-[step-in-right_400ms_ease-out]" : "animate-[step-in-left_400ms_ease-out]";
+  const anim = dir === "fwd" ? "animate-[step-in-right_450ms_ease-out]" : "animate-[step-in-left_450ms_ease-out]";
 
   return (
     <form noValidate onSubmit={onSubmit} className="relative">
       <Honeypot value={v.website} onChange={(x) => set("website", x)} />
 
       {/* progress */}
-      <div>
-        <p className="text-sm font-semibold text-ink-soft">{t("stepOf", { current: step + 1, total: steps.length })}</p>
-        <ol className="mt-4 grid grid-cols-3 gap-3">
-          {steps.map((label, i) => (
-            <li key={label}>
-              <div className="h-2 overflow-hidden rounded-full bg-slate-100">
-                <div className={cn("h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-700 transition-all duration-500 ease-out", i <= step ? "w-full" : "w-0")} />
-              </div>
-              <p className={cn("mt-2 flex items-center gap-1.5 text-xs font-semibold sm:text-sm", i <= step ? "text-brand-700" : "text-ink-soft")}>
-                {i < step && <Check className="h-4 w-4" aria-hidden />}
-                {label}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <ol className="grid grid-cols-3 gap-4">
+        {steps.map((label, i) => (
+          <li key={label}>
+            <div className="h-px overflow-hidden bg-ivory-200">
+              <div className={cn("h-full bg-gold-500 transition-all duration-700 ease-out", i <= step ? "w-full" : "w-0")} />
+            </div>
+            <p className={cn("mt-4 flex items-baseline gap-2 transition-colors", i <= step ? "text-night" : "text-ink-soft/70")}>
+              <span className={cn("font-display text-2xl italic", i <= step ? "text-gold-500" : "")}>{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em]">{label}</span>
+            </p>
+          </li>
+        ))}
+      </ol>
 
-      <div key={step} className={cn("mt-10", anim)}>
+      <div key={step} className={cn("mt-14", anim)}>
         {step === 0 && (
           <fieldset>
-            <legend className="text-2xl font-bold text-ink">{t("chooseCategory")}</legend>
-            <div role="radiogroup" className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <legend className="font-display text-3xl font-medium text-night sm:text-4xl">{t("chooseCategory")}</legend>
+            <div role="radiogroup" className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
               {categories.map((c) => {
                 const active = v.category === c.slug;
                 return (
@@ -175,25 +168,23 @@ export function PreRegistrationForm({ categories, initialSlug }: { categories: L
                     role="radio"
                     aria-checked={active}
                     onClick={() => set("category", c.slug)}
-                    className={cn(
-                      "group relative flex flex-col items-center gap-2 rounded-2xl border-2 p-4 text-center transition-all duration-200",
-                      active ? "border-brand-600 bg-brand-50 shadow-lg shadow-brand-700/10" : "border-slate-200 bg-white hover:-translate-y-0.5 hover:border-brand-300",
-                    )}
+                    className="group text-left"
                   >
-                    {active && (
-                      <span className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full bg-brand-700 text-white animate-[fade-in_200ms_ease-out]">
-                        <Check className="h-3.5 w-3.5" aria-hidden />
+                    <span className={cn("relative block aspect-[4/3] overflow-hidden rounded-2xl bg-night ring-2 transition-all duration-300", active ? "ring-gold-400" : "ring-transparent")}>
+                      <SiteImage name={licenseImageKey(c.slug)} sizes="(min-width: 640px) 15rem, 45vw" className={cn("transition-all duration-700", active ? "scale-105 opacity-90" : "opacity-60 group-hover:scale-105 group-hover:opacity-80")} />
+                      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/30 to-transparent" />
+                      <span className="absolute bottom-2 left-3 font-display text-4xl text-white">{c.code}</span>
+                      <span className={cn("absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full transition-all duration-300", active ? "scale-100 bg-gold-400 text-night" : "scale-75 bg-white/10 text-transparent ring-1 ring-white/30")}>
+                        <Check className="h-4 w-4" aria-hidden />
                       </span>
-                    )}
-                    <VehicleIcon kind={vehicleFor(c.code)} className={cn("h-9 w-9 transition-transform group-hover:scale-110", active ? "text-brand-700" : "text-ink-soft")} strokeWidth={1.5} />
-                    <span className="text-lg font-extrabold text-ink">{c.code}</span>
-                    <span className="line-clamp-2 text-xs text-ink-muted">{c.name.replace(/\s*\([^)]*\)$/, "")}</span>
+                    </span>
+                    <span className={cn("mt-3 block text-sm leading-snug transition-colors", active ? "text-night" : "text-ink-muted")}>{shortName(c.name)}</span>
                   </button>
                 );
               })}
             </div>
             {errors.category && (
-              <p role="alert" className="mt-4 text-sm font-medium text-rose-600">
+              <p role="alert" className="mt-6 text-sm font-medium text-rose-600">
                 {errors.category}
               </p>
             )}
@@ -201,10 +192,10 @@ export function PreRegistrationForm({ categories, initialSlug }: { categories: L
         )}
 
         {step === 1 && (
-          <fieldset className="grid gap-5">
-            <legend className="mb-6 text-2xl font-bold text-ink">{t("detailsTitle")}</legend>
+          <fieldset className="grid gap-6">
+            <legend className="mb-8 font-display text-3xl font-medium text-night sm:text-4xl">{t("detailsTitle")}</legend>
             <TextField label={f("fullName")} autoComplete="name" autoFocus icon={<User className="h-5 w-5" />} value={v.fullName} onChange={(e) => set("fullName", e.target.value)} error={errors.fullName} />
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-6 sm:grid-cols-2">
               <TextField label={f("email")} type="email" autoComplete="email" icon={<Mail className="h-5 w-5" />} value={v.email} onChange={(e) => set("email", e.target.value)} error={errors.email} />
               <TextField label={f("phone")} type="tel" autoComplete="tel" icon={<Phone className="h-5 w-5" />} value={v.phoneNumber} onChange={(e) => set("phoneNumber", e.target.value)} error={errors.phoneNumber} />
             </div>
@@ -212,9 +203,9 @@ export function PreRegistrationForm({ categories, initialSlug }: { categories: L
         )}
 
         {step === 2 && (
-          <fieldset className="grid gap-6">
-            <legend className="mb-6 text-2xl font-bold text-ink">{t("preferencesTitle")}</legend>
-            <div role="radiogroup" className="flex flex-wrap gap-2">
+          <fieldset className="grid gap-8">
+            <legend className="mb-2 font-display text-3xl font-medium text-night sm:text-4xl">{t("preferencesTitle")}</legend>
+            <div role="radiogroup" className="flex flex-wrap gap-3">
               {times.map((tm) => (
                 <button
                   key={tm}
@@ -223,8 +214,8 @@ export function PreRegistrationForm({ categories, initialSlug }: { categories: L
                   aria-checked={v.time === tm}
                   onClick={() => set("time", tm)}
                   className={cn(
-                    "rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200",
-                    v.time === tm ? "bg-brand-700 text-white shadow-md shadow-brand-700/25" : "bg-slate-100 text-ink-muted hover:bg-slate-200",
+                    "rounded-full px-5 py-2.5 text-sm font-semibold ring-1 transition-all duration-300",
+                    v.time === tm ? "bg-night text-gold-200 ring-night" : "text-ink-muted ring-ivory-200 hover:text-night hover:ring-gold-400",
                   )}
                 >
                   {t(`times.${tm}`)}
@@ -233,18 +224,22 @@ export function PreRegistrationForm({ categories, initialSlug }: { categories: L
             </div>
             <TextArea label={t("messageLabel")} hint={f("optional")} placeholder={t("messagePlaceholder")} value={v.message} onChange={(e) => set("message", e.target.value)} />
 
-            <div className="rounded-2xl bg-slate-50 p-5">
-              <p className="text-sm font-semibold uppercase tracking-wider text-ink-soft">{t("summary")}</p>
-              <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
-                <div className="flex items-center gap-2">
-                  {selected && <VehicleIcon kind={vehicleFor(selected.code)} className="h-5 w-5 text-brand-700" />}
-                  <dd className="font-semibold text-ink">{selected?.name}</dd>
+            {selected && (
+              <div className="flex items-center gap-5 rounded-2xl border border-ivory-200 bg-ivory/60 p-4">
+                <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-night">
+                  <SiteImage name={licenseImageKey(selected.slug)} sizes="5rem" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-600">{t("summary")}</p>
+                  <p className="mt-1 truncate font-display text-xl text-night">
+                    {selected.code} · {shortName(selected.name)}
+                  </p>
+                  <p className="truncate text-sm text-ink-muted">
+                    {v.fullName} · {v.email} · {v.phoneNumber}
+                  </p>
                 </div>
-                <dd className="text-ink-muted">{v.fullName}</dd>
-                <dd className="text-ink-muted">{v.email}</dd>
-                <dd className="text-ink-muted">{v.phoneNumber}</dd>
-              </dl>
-            </div>
+              </div>
+            )}
 
             <Checkbox label={f("consent")} checked={v.consentGiven} onChange={(e) => set("consentGiven", e.target.checked)} error={errors.consentGiven} />
           </fieldset>
@@ -252,24 +247,24 @@ export function PreRegistrationForm({ categories, initialSlug }: { categories: L
       </div>
 
       {formError && (
-        <p role="alert" className="mt-6 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <p role="alert" className="mt-8 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
           {formError}
         </p>
       )}
 
-      <div className="mt-10 flex items-center justify-between gap-4 border-t border-slate-100 pt-6">
+      <div className="mt-12 flex items-center justify-between gap-4 border-t border-ivory-200 pt-8">
         {step > 0 ? (
-          <Button type="button" variant="ghost" onClick={() => go(step - 1)}>
-            <ArrowLeft className="h-4 w-4" aria-hidden />
+          <button type="button" onClick={() => go(step - 1)} className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-ink-muted transition-colors hover:text-night">
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden />
             {t("back")}
-          </Button>
+          </button>
         ) : (
           <span />
         )}
-        <Button type="submit" size="lg" disabled={status === "sending"}>
+        <Button type="submit" variant={step < 2 ? "night" : "gold"} size="lg" disabled={status === "sending"}>
           {status === "sending" && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />}
           {step < 2 ? t("next") : status === "sending" ? f("submitting") : t("submit")}
-          {step < 2 && <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden />}
+          {status !== "sending" && <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden />}
         </Button>
       </div>
     </form>

@@ -1,13 +1,14 @@
-// TEMPORARY blog posts until the BlogPosts API is implemented. Same shape the API DTO will expose.
-export type PostIcon = "exam" | "rain" | "moto" | "news";
+// TEMPORARY blog posts until the BlogPosts API is implemented. Each post's cover is a photo slot in lib/content/images.ts
+// (file public/images/site/blog-<slug>.jpg).
+import type { SiteImageKey } from "./images";
+
 type L = { el: string; en: string };
 
 export interface BlogPostContent {
   slug: string;
   date: string;
   readingMinutes: number;
-  icon: PostIcon;
-  gradient: string;
+  image: SiteImageKey;
   category: L;
   title: L;
   excerpt: L;
@@ -19,8 +20,7 @@ export const posts: BlogPostContent[] = [
     slug: "10-tips-practical-exam",
     date: "2026-11-18",
     readingMinutes: 5,
-    icon: "exam",
-    gradient: "from-brand-500 to-brand-800",
+    image: "blogExamTips",
     category: { el: "Εξετάσεις", en: "Exams" },
     title: { el: "10 συμβουλές για να περάσεις την πρακτική εξέταση", en: "10 tips to pass your practical exam" },
     excerpt: {
@@ -48,8 +48,7 @@ export const posts: BlogPostContent[] = [
     slug: "driving-in-the-rain",
     date: "2026-11-04",
     readingMinutes: 4,
-    icon: "rain",
-    gradient: "from-sky-500 to-indigo-700",
+    image: "blogRain",
     category: { el: "Ασφάλεια", en: "Safety" },
     title: { el: "Οδήγηση στη βροχή: τι αλλάζει", en: "Driving in the rain: what changes" },
     excerpt: {
@@ -73,8 +72,7 @@ export const posts: BlogPostContent[] = [
     slug: "a1-or-a2-which-motorcycle-licence",
     date: "2026-10-20",
     readingMinutes: 6,
-    icon: "moto",
-    gradient: "from-accent-400 to-orange-600",
+    image: "blogMotorcycle",
     category: { el: "Διπλώματα", en: "Licences" },
     title: { el: "A1 ή A2; Ποιο δίπλωμα μοτοσικλέτας σου ταιριάζει", en: "A1 or A2? Which motorcycle licence suits you" },
     excerpt: {
@@ -98,8 +96,7 @@ export const posts: BlogPostContent[] = [
     slug: "new-online-theory-platform",
     date: "2026-10-02",
     readingMinutes: 3,
-    icon: "news",
-    gradient: "from-emerald-500 to-teal-700",
+    image: "blogPlatform",
     category: { el: "Νέα σχολής", en: "School news" },
     title: { el: "Νέα πλατφόρμα για τεστ θεωρίας", en: "New online theory test platform" },
     excerpt: {

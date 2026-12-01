@@ -1,7 +1,4 @@
 namespace DrivingSchool.Application.Features.Payments;
 
-/// <summary>Payment record.</summary>
-public sealed record PaymentDto
-{
-    // TODO: properties
-}
+/// <summary>A payment in the student's history.</summary>
+public sealed record PaymentDto(Guid Id, decimal Amount, DateTime PaidAt, string Method, string Status, string? Reference);

@@ -4,6 +4,7 @@
 
 @theme {
   --font-sans: var(--font-commissioner), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif-display), ui-serif, Georgia, serif;
 
   --animate-road: road 0.9s linear infinite;
   --animate-scenery: scenery 14s linear infinite;
@@ -14,6 +15,11 @@
   --animate-marquee: marquee 40s linear infinite;
   --animate-shine: shine 3.5s ease-in-out infinite;
   --animate-drive-across: drive-across 9s linear infinite;
+  --animate-trail: trail 3.2s linear infinite;
+  --animate-trail-slow: trail 5s linear infinite;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+  --animate-scroll-cue: scroll-cue 2.2s ease-in-out infinite;
+  --animate-slow-zoom: slow-zoom 24s ease-in-out infinite alternate;
   --animate-pulse-ring: pulse-ring 2s ease-out infinite;
 
   @keyframes road {
@@ -43,6 +49,30 @@
   @keyframes shine {
     0% { transform: translateX(-120%) skewX(-20deg); }
     60%, 100% { transform: translateX(220%) skewX(-20deg); }
+  }
+  @keyframes trail {
+    from { stroke-dashoffset: 1400; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+  }
+  @keyframes scroll-cue {
+    0% { transform: translateY(-100%); opacity: 0; }
+    40% { opacity: 1; }
+    100% { transform: translateY(200%); opacity: 0; }
+  }
+  @keyframes slow-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+  @keyframes ring-draw {
+    from { stroke-dashoffset: var(--ring-c); }
+  }
+  @keyframes grow {
+    from { width: 0; }
+    to { width: 100%; }
   }
   @keyframes fade-in {
     from { opacity: 0; transform: translateY(6px); }

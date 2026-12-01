@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
-type Variant = "primary" | "accent" | "outline" | "ghost" | "light";
+type Variant = "primary" | "accent" | "outline" | "ghost" | "light" | "gold" | "outlineLight" | "night";
 type Size = "md" | "lg";
 
 const base =
@@ -15,6 +15,9 @@ const variants: Record<Variant, string> = {
   outline: "border border-slate-300 bg-white/70 text-ink backdrop-blur hover:-translate-y-0.5 hover:border-brand-400 hover:text-brand-700",
   ghost: "text-ink hover:bg-slate-100",
   light: "bg-white text-brand-800 shadow-lg hover:-translate-y-0.5 hover:shadow-xl",
+  gold: "bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-night shadow-lg shadow-gold-500/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-gold-500/35",
+  night: "bg-night text-white shadow-lg shadow-night/20 hover:-translate-y-0.5 hover:bg-night-800 hover:shadow-xl",
+  outlineLight: "border border-white/25 text-white backdrop-blur hover:-translate-y-0.5 hover:border-gold-300/70 hover:bg-white/5",
 };
 
 const sizes: Record<Size, string> = {
@@ -36,10 +39,15 @@ export function ButtonShine() {
   );
 }
 
-type ButtonProps = ComponentProps<"button"> & { variant?: Variant; size?: Size };
+type ButtonProps = ComponentProps<"button"> & { variant?: Variant; size?: Size; shine?: boolean };
 
-export function Button({ variant, size, className, ...props }: ButtonProps) {
-  return <button className={buttonClasses(variant, size, className)} {...props} />;
+export function Button({ variant, size, className, shine, children, ...props }: ButtonProps) {
+  return (
+    <button className={buttonClasses(variant, size, className)} {...props}>
+      {shine && <ButtonShine />}
+      {children}
+    </button>
+  );
 }
 
 type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: Variant; size?: Size; shine?: boolean };

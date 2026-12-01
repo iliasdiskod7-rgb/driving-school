@@ -32,15 +32,15 @@ export function PasswordField({
   const [visible, setVisible] = useState(false);
   const score = passwordScore(value);
   const levels = [t("strength.weak"), t("strength.weak"), t("strength.fair"), t("strength.good"), t("strength.strong")];
-  const colors = ["bg-rose-500", "bg-rose-500", "bg-accent-500", "bg-brand-500", "bg-emerald-500"];
+  const colors = ["bg-rose-400", "bg-rose-400", "bg-gold-300", "bg-gold-500", "bg-emerald-500"];
 
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-ink">
+      <label htmlFor={id} className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-night">
         {label}
       </label>
       <div className="relative">
-        <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-soft" aria-hidden />
+        <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-gold-500" aria-hidden />
         <input
           id={id}
           type={visible ? "text" : "password"}
@@ -49,7 +49,7 @@ export function PasswordField({
           aria-describedby={error ? `${id}-err` : showStrength ? `${id}-rules` : undefined}
           className={cn(
             "block w-full rounded-xl border bg-white py-3 pl-11 pr-12 text-ink shadow-sm transition-all duration-200 focus:outline-none focus:ring-4",
-            error ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/15" : "border-slate-300 focus:border-brand-500 focus:ring-brand-500/15",
+            error ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/15" : "border-ivory-200 hover:border-gold-300 focus:border-gold-500 focus:ring-gold-400/15",
           )}
           {...props}
         />

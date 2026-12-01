@@ -15,7 +15,9 @@ public sealed class AppointmentConfiguration : IEntityTypeConfiguration<Appointm
         b.HasOne(x => x.Student).WithMany(s => s.Appointments).HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Restrict);
         b.HasOne(x => x.Instructor).WithMany(i => i.Appointments).HasForeignKey(x => x.InstructorId).OnDelete(DeleteBehavior.Restrict);
         b.HasOne(x => x.Vehicle).WithMany(v => v.Appointments).HasForeignKey(x => x.VehicleId).OnDelete(DeleteBehavior.SetNull);
-        b.HasIndex(x => new { x.InstructorId, x.StartsAt });
-        b.HasIndex(x => new { x.StudentId, x.StartsAt });
+        // At most one active (non-cancelled) booking per instructor / per student at a given start time.
+        // This is the database-level guard against double booking when two requests race.
+        b.HasIndex(x => new { x.InstructorId, x.StartsAt }).IsUnique().HasFilter("[Status] <> 'Cancelled'");
+        b.HasIndex(x => new { x.StudentId, x.StartsAt }).IsUnique().HasFilter("[Status] <> 'Cancelled'");
     }
 }

@@ -29,86 +29,101 @@
       "title": "Horizon Driving School | Get your licence with confidence",
       "description": "Driving lessons for every licence category. Experienced instructors, modern vehicles and online theory tests."
     },
-    "hero": {
-      "badge": "Enrolment open for the new course cycle",
-      "titleStart": "Get your licence",
-      "titleHighlight": "with confidence",
-      "subtitle": "Learn to drive with patient instructors, modern vehicles and a schedule that fits your life. From your first theory class to exam day, we're with you.",
-      "ctaPrimary": "Pre-register",
-      "ctaSecondary": "See licences",
-      "rating": "4.9/5 from 600+ reviews",
-      "floatingPass": "Pass rate",
-      "floatingNext": "Next lesson",
-      "floatingNextValue": "Today, 5:30 pm"
-    },
     "stats": {
       "years": "years of experience",
       "students": "graduates",
       "passRate": "first-time pass rate",
       "instructors": "certified instructors"
     },
-    "categories": {
-      "eyebrow": "Licence categories",
-      "title": "A licence for every road",
-      "subtitle": "From mopeds to buses: pick a category to see requirements, lessons and cost.",
-      "minAge": "from age {age}",
-      "viewAll": "All categories"
+    "cta": {
+      "title": "Your journey starts here",
+      "text": "Pre-register in under two minutes, with no commitment. We'll call you.",
+      "button": "Get started",
+      "call": "or call {phone}"
     },
-    "features": {
-      "eyebrow": "Why us",
-      "title": "Everything you need to pass",
+    "hero": {
+      "eyebrow": "Driving School · Since 2000",
+      "titleLine1": "The art of",
+      "titleLine2": "confident driving",
+      "subtitle": "Personal instruction, outstanding instructors and a fleet chosen for your safety. From your very first drive to exam day.",
+      "ctaPrimary": "Reserve your place",
+      "ctaSecondary": "Explore licences",
+      "scroll": "Discover"
+    },
+    "credentials": [
+      "Certified instructors",
+      "Since 2000",
+      "94% pass rate",
+      "Modern fleet",
+      "Flexible schedule",
+      "Online theory tests"
+    ],
+    "philosophy": {
+      "eyebrow": "Our philosophy",
+      "quote": "We don't just teach you how to pass an exam. We teach you to drive with calm, judgement and confidence, for life.",
+      "text": "Every student learns at their own pace. That's why we build the training around you: one dedicated instructor, lessons at times that suit you and honest feedback at every step.",
+      "signature": "Giannis P.",
+      "signatureRole": "Founder"
+    },
+    "categories": {
+      "eyebrow": "Licences",
+      "title": "Our collection of licences",
+      "subtitle": "From your first moped to a professional bus, with the same attention to detail.",
+      "groups": {
+        "moto": "Motorcycles",
+        "car": "Car",
+        "pro": "Professional"
+      },
+      "minAge": "from age {age}",
+      "from": "from",
+      "viewAll": "All licences"
+    },
+    "pillars": {
+      "eyebrow": "The experience",
+      "title": "Driving instruction, elevated",
       "items": {
-        "vehicles": {
-          "title": "Modern vehicles",
-          "text": "New, safe cars and motorcycles, manual or automatic."
-        },
-        "schedule": {
-          "title": "Flexible schedule",
-          "text": "Book and cancel lessons online, whenever it suits you."
-        },
-        "theory": {
-          "title": "Online theory tests",
-          "text": "Practise real exam questions on desktop or mobile with instant feedback."
-        },
         "instructors": {
-          "title": "Experienced instructors",
-          "text": "Patient teachers who adapt to your pace."
+          "title": "Dedicated instructors",
+          "text": "One certified instructor for your whole journey, who knows your strengths and what still needs work."
         },
-        "pricing": {
-          "title": "Transparent pricing",
-          "text": "Clear packages with no hidden fees, instalments available."
+        "fleet": {
+          "title": "A curated fleet",
+          "text": "Modern, impeccably maintained vehicles, manual or automatic, so you learn in comfort and safety."
         },
-        "support": {
-          "title": "All the way to the exam",
-          "text": "We prepare you and accompany you on exam day."
+        "method": {
+          "title": "A method with digital tools",
+          "text": "Online booking, theory tests with instant feedback and progress tracking, all in one place."
         }
       }
     },
-    "steps": {
-      "eyebrow": "How it works",
-      "title": "From sign-up to licence in 4 steps",
+    "journey": {
+      "eyebrow": "The journey",
+      "title": "Four steps to your licence",
       "items": {
         "register": {
           "title": "Pre-register",
-          "text": "Fill in the form and we'll call you to plan the next steps."
+          "text": "Fill in the form and we'll call you to plan your schedule together."
         },
         "theory": {
           "title": "Theory",
-          "text": "Attend classes and practise with online tests."
+          "text": "Classroom lessons and online practice tests, whenever it suits you."
         },
         "practice": {
           "title": "Practice",
           "text": "Drive with your instructor in real traffic."
         },
         "exam": {
-          "title": "Exam",
-          "text": "Pass your exam and get your licence."
+          "title": "Exams",
+          "text": "We're with you until the very last moment. You simply drive."
         }
       }
     },
     "testimonials": {
-      "eyebrow": "What our students say",
-      "title": "Over 5,000 happy drivers",
+      "eyebrow": "Testimonials",
+      "title": "In our students' words",
+      "prev": "Previous",
+      "next": "Next",
+      "goTo": "Go to testimonial {n}",
       "items": [
         {
           "name": "Maria K.",
@@ -141,12 +156,6 @@
           "text": "Fast, clear process. They explained everything from day one."
         }
       ]
-    },
-    "cta": {
-      "title": "Ready to take the wheel?",
-      "text": "Pre-register in under 2 minutes. No commitment, we'll call you.",
-      "button": "Get started",
-      "call": "or call {phone}"
     }
   },
   "Footer": {
@@ -176,7 +185,11 @@
     "details": "Details",
     "helpTitle": "Not sure which licence you need?",
     "helpText": "Tell us what you want to drive and we'll guide you for free.",
-    "helpButton": "Contact us"
+    "helpButton": "Contact us",
+    "explore": "Discover",
+    "helpEyebrow": "Guidance",
+    "theoryShort": "{count} theory",
+    "practicalShort": "{count} practical"
   },
   "LicenseDetails": {
     "minAge": "Minimum age",
@@ -217,7 +230,12 @@
     "otherTitle": "Other categories",
     "ctaTitle": "Start your {code} licence today",
     "ctaText": "Pre-register and we'll call you about all the next steps.",
-    "ctaButton": "Pre-register for {code}"
+    "ctaButton": "Pre-register for {code}",
+    "licence": "Licence",
+    "requirementsEyebrow": "Documents",
+    "processEyebrow": "The journey",
+    "packagesEyebrow": "Packages",
+    "otherEyebrow": "Explore"
   },
   "Packages": {
     "popular": "Popular",
@@ -260,7 +278,15 @@
     },
     "note": "Prices are indicative and do not include Ministry of Transport exam fees.",
     "faqTeaser": "Questions about payments?",
-    "faqLink": "Read the FAQ"
+    "faqLink": "Read the FAQ",
+    "packagesEyebrow": "Packages",
+    "packagesTitle": "Choose your package",
+    "categoryDetails": "Licence details",
+    "includedEyebrow": "Included",
+    "paymentEyebrow": "Payment",
+    "faqEyebrow": "Payments",
+    "faqTitle": "Common questions about cost",
+    "paymentTitle": "Pay the way that suits you"
   },
   "About": {
     "meta": {
@@ -344,7 +370,14 @@
     },
     "ctaTitle": "Become our next driver",
     "ctaText": "Come and meet us, or pre-register online.",
-    "ctaButton": "Pre-register"
+    "ctaButton": "Pre-register",
+    "storyEyebrow": "Since 2000",
+    "sinceLabel": "Since",
+    "valuesEyebrow": "Our values",
+    "timelineEyebrow": "Milestones",
+    "teamEyebrow": "The people",
+    "fleetEyebrow": "The fleet",
+    "fleetText": "Modern, impeccably maintained vehicles for every category, manual or automatic."
   },
   "Faq": {
     "meta": {
@@ -361,7 +394,11 @@
     "noResultsHint": "Try another word or ask us directly.",
     "stillTitle": "Didn't find your answer?",
     "stillText": "Our team usually replies the same day.",
-    "stillButton": "Send us a message"
+    "stillButton": "Send us a message",
+    "topics": "Topics",
+    "resultsCount": "{count, plural, one {# question} other {# questions}}",
+    "callUs": "or call {phone}",
+    "stillEyebrow": "Help"
   },
   "Contact": {
     "meta": {
@@ -377,7 +414,14 @@
     "hours": "Opening hours",
     "formTitle": "Send us a message",
     "formSubtitle": "We usually reply within a few hours.",
-    "directions": "Get directions"
+    "directions": "Get directions",
+    "infoEyebrow": "Details",
+    "infoTitle": "We're here for you",
+    "formEyebrow": "Message",
+    "mapEyebrow": "Find us",
+    "mapTitle": "Visit the school",
+    "mapLabel": "Map showing the school's location",
+    "openInMaps": "Open in Google Maps"
   },
   "Form": {
     "fullName": "Full name",
@@ -443,7 +487,9 @@
     "successBack": "Back to home",
     "errors": {
       "category": "Pick a category to continue"
-    }
+    },
+    "whatNextEyebrow": "Next steps",
+    "callEyebrow": "Prefer to call?"
   },
   "Blog": {
     "meta": {
@@ -457,7 +503,11 @@
     "minRead": "{min} min read",
     "featured": "Featured",
     "back": "All articles",
-    "related": "Read next"
+    "related": "Read next",
+    "all": "All",
+    "filterLabel": "Article categories",
+    "relatedEyebrow": "Keep reading",
+    "by": "The school team"
   },
   "Errors": {
     "notFoundTitle": "We took a wrong turn",
@@ -605,6 +655,148 @@
       "packages": "Packages and prices",
       "posts": "News and articles",
       "faqs": "Frequently asked questions"
+    }
+  },
+  "Student": {
+    "overview": {
+      "eyebrow": "My account",
+      "greeting": "Welcome, {name}",
+      "subtitle": "Your whole journey to a licence, at a glance.",
+      "noEnrollment": "You don't have an active package yet. Contact the school to get started.",
+      "nextLesson": "Next lesson",
+      "noUpcoming": "You have no lesson booked.",
+      "book": "Book a lesson",
+      "allAppointments": "All appointments",
+      "upcomingCount": "{count, plural, one {# lesson booked} other {# lessons booked}}",
+      "progressTitle": "Your progress",
+      "theory": "Theory",
+      "practical": "Practical",
+      "lessonsOf": "{done} of {total}",
+      "viewProgress": "Detailed progress",
+      "balanceTitle": "Account",
+      "paid": "Paid",
+      "outstanding": "Outstanding",
+      "total": "Total",
+      "viewPayments": "Payments",
+      "recentTitle": "Recent lessons",
+      "quickTitle": "Quick actions",
+      "quickTests": "Take a theory test",
+      "quickProfile": "Update your profile"
+    },
+    "progress": {
+      "eyebrow": "Progress",
+      "title": "Your progress",
+      "subtitle": "The lessons you've completed and what's left before the exams.",
+      "package": "Package",
+      "enrolled": "Enrolled",
+      "remaining": "{count} left",
+      "booked": "{count} booked",
+      "history": "Lesson history",
+      "empty": "No lessons yet.",
+      "notes": "Instructor notes",
+      "filterAll": "All"
+    },
+    "lessonType": {
+      "Theory": "Theory",
+      "Practical": "Practical"
+    },
+    "appointments": {
+      "eyebrow": "Appointments",
+      "title": "My lessons",
+      "subtitle": "Your booked practical lessons and history.",
+      "book": "Book a new lesson",
+      "upcoming": "Upcoming",
+      "past": "History",
+      "noUpcoming": "You have no upcoming lessons.",
+      "noPast": "No history yet.",
+      "with": "with {name}",
+      "vehicle": "Vehicle",
+      "cancel": "Cancel",
+      "cancelTitle": "Cancel lesson",
+      "cancelText": "Are you sure you want to cancel the lesson on {date}?",
+      "reason": "Reason (optional)",
+      "keep": "Keep it",
+      "confirmCancel": "Yes, cancel",
+      "cancelling": "Cancelling…",
+      "cancelRule": "Lessons can be cancelled up to 24 hours in advance.",
+      "cancelLocked": "Less than 24 hours: please contact the school",
+      "cancelled": "The lesson was cancelled.",
+      "cancelError": "The lesson couldn't be cancelled.",
+      "status": {
+        "Pending": "Pending",
+        "Confirmed": "Confirmed",
+        "Completed": "Completed",
+        "Cancelled": "Cancelled",
+        "NoShow": "No-show"
+      }
+    },
+    "booking": {
+      "eyebrow": "New lesson",
+      "title": "Book a practical lesson",
+      "subtitle": "Pick a day and time. Each lesson lasts 45 minutes.",
+      "chooseDay": "Day",
+      "chooseTime": "Available times",
+      "noSlots": "No available times on this day.",
+      "closed": "Closed",
+      "loading": "Loading availability…",
+      "summary": "Summary",
+      "instructor": "Instructor",
+      "duration": "Duration",
+      "minutes": "{min} minutes",
+      "confirm": "Confirm booking",
+      "booking": "Booking…",
+      "pickSlot": "Pick a time to continue.",
+      "remaining": "You have {count} practical lessons left in your package.",
+      "noneLeft": "You've booked all the practical lessons in your package.",
+      "successTitle": "Lesson booked!",
+      "successText": "See you on {date} at {time}.",
+      "toAppointments": "View your lessons",
+      "bookAnother": "Book another",
+      "errorTaken": "That time was just taken. Please pick another.",
+      "errorGeneric": "The booking didn't go through. Please try again.",
+      "rules": "Book up to 21 days ahead, at least 2 hours in advance. Cancel up to 24 hours before."
+    },
+    "payments": {
+      "eyebrow": "Payments",
+      "title": "Your account",
+      "subtitle": "Cost summary and payment history.",
+      "history": "Payment history",
+      "empty": "No payments yet.",
+      "date": "Date",
+      "method": "Method",
+      "amount": "Amount",
+      "reference": "Reference",
+      "paidPercent": "{percent}% paid",
+      "settled": "Your account is fully paid.",
+      "howToPay": "To pay, visit the front office or contact us.",
+      "methods": {
+        "Cash": "Cash",
+        "Card": "Card",
+        "BankTransfer": "Bank transfer",
+        "Online": "Online"
+      },
+      "statuses": {
+        "Pending": "Pending",
+        "Completed": "Completed",
+        "Failed": "Failed",
+        "Refunded": "Refunded"
+      }
+    },
+    "profile": {
+      "eyebrow": "Profile",
+      "title": "Your details",
+      "subtitle": "Keep your details up to date so we can reach you easily.",
+      "personal": "Personal details",
+      "address": "Address",
+      "dateOfBirth": "Date of birth",
+      "street": "Street and number",
+      "city": "City",
+      "postalCode": "Postcode",
+      "emailHint": "Your email is your username and can't be changed here.",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Your changes were saved.",
+      "error": "Saving didn't go through."
     }
   }
 }

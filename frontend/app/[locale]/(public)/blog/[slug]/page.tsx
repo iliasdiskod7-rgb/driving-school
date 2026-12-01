@@ -1,14 +1,18 @@
-// Single article with cover, meta, body and "read next". TEMPORARY content from lib/content/blog.ts.
+// Article (luxe): full-bleed photo hero with serif title + meta, refined reading column with gold drop cap,
+// "keep reading" cards, closing CTA. TEMPORARY content from lib/content/blog.ts.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeft, ArrowRight, CalendarDays, Clock } from "lucide-react";
-import { PostCover } from "@/components/features/blog/PostCover";
+import { ArrowLeft } from "lucide-react";
+import { PostCard } from "@/components/features/blog/PostCard";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { Container } from "@/components/ui/Container";
+import { LuxeHeading } from "@/components/ui/LuxeHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { Link } from "@/i18n/navigation";
 import { getPost, posts } from "@/lib/content/blog";
+import { toSummary } from "@/lib/content/blog-view";
 import { formatDate } from "@/lib/utils/format";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -28,70 +32,76 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
   const lang = locale === "en" ? "en" : "el";
   const [t, cta] = await Promise.all([getTranslations("Blog"), getTranslations("Home.cta")]);
-  const related = posts.filter((p) => p.slug !== slug).slice(0, 2);
+  const related = posts.filter((p) => p.slug !== slug).slice(0, 3).map((p) => toSummary(p, locale, (min) => t("minRead", { min })));
+  const [lead, ...body] = post.body[lang];
 
   return (
     <>
-      <article className="pb-20 pt-28 sm:pt-32">
+      <section className="relative isolate flex min-h-[85svh] items-end overflow-hidden bg-night pb-20 pt-40 text-white">
+        <div aria-hidden className="absolute inset-0 -z-10 animate-slow-zoom">
+          <SiteImage name={post.image} sizes="100vw" priority />
+        </div>
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/70 to-night/20" />
         <Container className="max-w-4xl">
           <Reveal>
-            <Link href="/blog" className="group inline-flex items-center gap-2 text-sm font-semibold text-brand-700">
+            <Link href="/blog" className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/60 transition-colors hover:text-gold-300">
               <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden />
               {t("back")}
             </Link>
           </Reveal>
-          <Reveal delay={80}>
-            <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-brand-600">{post.category[lang]}</p>
-            <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">{post.title[lang]}</h1>
-            <p className="mt-5 text-xl leading-relaxed text-ink-muted">{post.excerpt[lang]}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-5 text-sm text-ink-soft">
-              <span className="inline-flex items-center gap-2">
-                <CalendarDays className="h-4 w-4" aria-hidden />
-                {formatDate(post.date, locale)}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Clock className="h-4 w-4" aria-hidden />
-                {t("minRead", { min: post.readingMinutes })}
-              </span>
-            </div>
+          <Reveal delay={100}>
+            <p className="mt-10 flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.35em] text-gold-300">
+              <span className="h-px w-12 bg-gold-300/60" />
+              {post.category[lang]}
+            </p>
           </Reveal>
-          <Reveal delay={160} direction="scale">
-            <PostCover icon={post.icon} gradient={post.gradient} large className="mt-10 aspect-[21/9] rounded-[2rem] shadow-2xl shadow-brand-900/15" />
+          <Reveal delay={200}>
+            <h1 className="mt-6 font-display text-4xl font-medium leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">{post.title[lang]}</h1>
           </Reveal>
+          <Reveal delay={300}>
+            <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs uppercase tracking-[0.22em] text-white/60">
+              <span>{t("by")}</span>
+              <span className="h-1 w-1 rotate-45 bg-gold-400" aria-hidden />
+              <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+              <span className="h-1 w-1 rotate-45 bg-gold-400" aria-hidden />
+              <span>{t("minRead", { min: post.readingMinutes })}</span>
+            </p>
+          </Reveal>
+        </Container>
+      </section>
 
-          <div className="mx-auto mt-14 max-w-2xl space-y-6 text-lg leading-[1.85] text-ink-muted">
-            {post.body[lang].map((para, i) => (
+      <article className="bg-white py-24 sm:py-32">
+        <Container className="max-w-2xl">
+          <Reveal>
+            <p className="font-display text-2xl leading-[1.6] text-night first-letter:float-left first-letter:mr-4 first-letter:mt-1 first-letter:font-display first-letter:text-[5.5rem] first-letter:leading-[0.8] first-letter:text-gold-500 sm:text-[1.65rem]">
+              {lead}
+            </p>
+          </Reveal>
+          <div className="mt-10 space-y-7 text-lg leading-[1.9] text-ink-muted">
+            {body.map((para, i) => (
               <Reveal key={i}>
-                <p className={i === 0 ? "text-xl text-ink first-letter:float-left first-letter:mr-3 first-letter:text-6xl first-letter:font-extrabold first-letter:leading-none first-letter:text-brand-700" : undefined}>{para}</p>
+                <p>{para}</p>
               </Reveal>
             ))}
           </div>
+          <p aria-hidden className="mt-16 text-center tracking-[1em] text-gold-400">◆◆◆</p>
         </Container>
       </article>
 
-      <section className="bg-slate-50 py-20">
-        <Container className="max-w-4xl">
-          <h2 className="text-2xl font-bold text-ink">{t("related")}</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+      <section className="bg-ivory py-24 sm:py-32">
+        <Container>
+          <LuxeHeading eyebrow={t("relatedEyebrow")} title={t("related")} align="left" />
+          <div className="mt-16 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 100}>
-                <Link href={`/blog/${p.slug}`} className="group flex items-center gap-5 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-900/5 transition-all hover:-translate-y-0.5 hover:shadow-lg">
-                  <PostCover icon={p.icon} gradient={p.gradient} className="h-20 w-20 shrink-0 rounded-xl" />
-                  <span className="flex-1">
-                    <span className="block text-xs font-semibold text-brand-600">{p.category[lang]}</span>
-                    <span className="mt-1 block font-bold leading-snug text-ink group-hover:text-brand-700">{p.title[lang]}</span>
-                  </span>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-brand-600 transition-transform group-hover:translate-x-1" aria-hidden />
-                </Link>
+              <Reveal key={p.slug} delay={i * 120}>
+                <PostCard post={p} readMore={t("readMore")} />
               </Reveal>
             ))}
           </div>
         </Container>
       </section>
 
-      <div className="pt-24">
-        <CtaBand title={cta("title")} text={cta("text")} button={cta("button")} />
-      </div>
+      <CtaBand title={cta("title")} text={cta("text")} button={cta("button")} className="bg-ivory pb-28 sm:pb-36" />
     </>
   );
 }

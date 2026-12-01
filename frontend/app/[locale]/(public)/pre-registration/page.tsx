@@ -1,7 +1,8 @@
-// Pre-registration: 3-step wizard + "what happens next" side panel. ?category=<slug> preselects a licence.
+// Pre-registration (luxe): photo hero, 3-step wizard in an ivory card, sticky "what happens next" + phone panel.
+// ?category=<slug> preselects a licence.
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Clock, PhoneCall, ShieldCheck } from "lucide-react";
+import { Phone } from "lucide-react";
 import { PreRegistrationForm } from "@/components/features/pre-registration/PreRegistrationForm";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Container } from "@/components/ui/Container";
@@ -23,46 +24,48 @@ export default async function PreRegistrationPage({ params, searchParams }: Prop
   setRequestLocale(locale);
   const [t, nav, categories] = await Promise.all([getTranslations("PreRegistration"), getTranslations("Nav"), getLicenseCategories(locale)]);
   const whatNext = t.raw("whatNext") as string[];
-  const icons = [PhoneCall, ShieldCheck, Clock];
 
   return (
     <>
-      <PageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} crumbs={[{ label: nav("home"), href: "/" }, { label: nav("preRegistration") }]} />
+      <PageHeader
+        image="preregistrationHero"
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        subtitle={t("subtitle")}
+        crumbs={[{ label: nav("home"), href: "/" }, { label: nav("preRegistration") }]}
+      />
 
-      <section className="pb-24">
-        <Container className="grid gap-10 lg:grid-cols-3">
-          <Reveal className="lg:col-span-2">
-            <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl shadow-brand-900/5 sm:p-10">
+      <section className="bg-white py-24 sm:py-32">
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-8">
+            <div className="rounded-[2rem] border border-ivory-200 bg-ivory/40 p-6 sm:p-12">
               <PreRegistrationForm categories={categories} initialSlug={category} />
             </div>
           </Reveal>
 
-          <Reveal direction="right">
-            <aside className="sticky top-28 space-y-6">
-              <div className="rounded-3xl bg-brand-950 p-8 text-white">
-                <h2 className="text-xl font-bold">{t("whatNextTitle")}</h2>
-                <ol className="mt-6 space-y-5">
-                  {whatNext.map((step, i) => {
-                    const Icon = icons[i % icons.length];
-                    return (
-                      <li key={step} className="flex items-start gap-4">
-                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-accent-300">
-                          <Icon className="h-5 w-5" aria-hidden />
-                        </span>
-                        <span className="pt-2 text-brand-100">{step}</span>
-                      </li>
-                    );
-                  })}
+          <Reveal direction="right" className="lg:col-span-4">
+            <aside className="space-y-6 lg:sticky lg:top-28">
+              <div className="relative overflow-hidden rounded-[2rem] bg-night p-10 text-white">
+                <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gold-400/15 blur-3xl" />
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-300">{t("whatNextEyebrow")}</p>
+                <h2 className="mt-4 font-display text-3xl font-medium">{t("whatNextTitle")}</h2>
+                <ol className="mt-8 space-y-6 border-t border-white/10 pt-8">
+                  {whatNext.map((step, i) => (
+                    <li key={step} className="flex items-baseline gap-5">
+                      <span className="font-display text-2xl italic text-gold-300">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="leading-relaxed text-white/75">{step}</span>
+                    </li>
+                  ))}
                 </ol>
               </div>
-              <a href={site.phoneHref} className="group flex items-center gap-4 rounded-3xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:shadow-lg">
-                <span className="relative grid h-12 w-12 place-items-center">
-                  <span className="absolute inset-0 animate-pulse-ring rounded-full bg-emerald-400" />
-                  <span className="relative grid h-12 w-12 place-items-center rounded-full bg-emerald-500 text-white">
-                    <PhoneCall className="h-5 w-5" aria-hidden />
-                  </span>
+              <a href={site.phoneHref} className="group flex items-center justify-between gap-4 rounded-[2rem] border border-ivory-200 p-8 transition-all hover:border-gold-400 hover:shadow-xl hover:shadow-night/5">
+                <span>
+                  <span className="block text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">{t("callEyebrow")}</span>
+                  <span className="mt-2 block font-display text-3xl text-night">{site.phone}</span>
                 </span>
-                <span className="text-lg font-bold text-ink">{site.phone}</span>
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-night ring-1 ring-night/15 transition-all group-hover:bg-gold-400 group-hover:ring-gold-400">
+                  <Phone className="h-5 w-5" aria-hidden />
+                </span>
               </a>
             </aside>
           </Reveal>

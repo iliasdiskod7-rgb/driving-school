@@ -3,6 +3,7 @@ using DrivingSchool.Application.Features.ContactMessages;
 using DrivingSchool.Application.Features.CoursePackages;
 using DrivingSchool.Application.Features.Faqs;
 using DrivingSchool.Application.Features.LicenseCategories;
+using DrivingSchool.Application.Features.StudentPortal;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -19,6 +20,7 @@ public static class DependencyInjection
         services.AddScoped<ICoursePackageService, CoursePackageService>();
         services.AddScoped<IFaqService, FaqService>();
         services.AddScoped<IContactMessageService, ContactMessageService>();
+        services.AddScoped<IStudentPortalService, StudentPortalService>();
         return services;
     }
 }

@@ -83,14 +83,14 @@ export function RegisterForm({ next }: { next?: string }) {
       <PasswordField label={t("password")} autoComplete="new-password" showStrength value={v.password} onChange={(e) => set("password", e.target.value)} error={errors.password} />
       <PasswordField label={t("confirmPassword")} autoComplete="new-password" value={v.confirm} onChange={(e) => set("confirm", e.target.value)} error={errors.confirm} />
       <Checkbox label={t("register.terms")} checked={v.acceptTerms} onChange={(e) => set("acceptTerms", e.target.checked)} error={errors.acceptTerms} />
-      <Button type="submit" size="lg" disabled={busy} className="w-full">
+      <Button type="submit" variant="night" size="lg" disabled={busy} className="w-full">
         {busy && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />}
         {busy ? t("register.submitting") : t("register.submit")}
         {!busy && <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden />}
       </Button>
       <p className="text-center text-sm text-ink-muted">
         {t("register.haveAccount")}{" "}
-        <Link href="/login" className="font-semibold text-brand-700 hover:underline">
+        <Link href="/login" className="font-semibold text-night underline decoration-gold-400 decoration-1 underline-offset-4 transition-colors hover:text-gold-600">
           {t("register.login")}
         </Link>
       </p>

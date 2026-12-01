@@ -1,12 +1,13 @@
-// Home page: hero, stats, licence categories, benefits, steps, testimonials, closing CTA.
+// Home page (luxe): cinematic hero + stats, credentials, philosophy, licence collection, pillars, journey, testimonials, CTA.
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CredentialsStrip } from "@/components/features/home/CredentialsStrip";
 import { CtaSection } from "@/components/features/home/CtaSection";
-import { FeaturesSection } from "@/components/features/home/FeaturesSection";
 import { HeroSection } from "@/components/features/home/HeroSection";
+import { JourneySection } from "@/components/features/home/JourneySection";
 import { LicenseCategoriesSection } from "@/components/features/home/LicenseCategoriesSection";
-import { StatsSection } from "@/components/features/home/StatsSection";
-import { StepsSection } from "@/components/features/home/StepsSection";
+import { PhilosophySection } from "@/components/features/home/PhilosophySection";
+import { PillarsSection } from "@/components/features/home/PillarsSection";
 import { TestimonialsSection } from "@/components/features/home/TestimonialsSection";
 import { getLicenseCategories } from "@/services/license-categories.service";
 
@@ -26,10 +27,11 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <HeroSection />
-      <StatsSection />
+      <CredentialsStrip />
+      <PhilosophySection />
       <LicenseCategoriesSection categories={categories} />
-      <FeaturesSection />
-      <StepsSection />
+      <PillarsSection />
+      <JourneySection />
       <TestimonialsSection />
       <CtaSection />
     </>

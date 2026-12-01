@@ -71,12 +71,12 @@ export function ContactForm() {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center animate-[fade-in_500ms_ease-out]">
         <span className="relative grid h-20 w-20 place-items-center">
-          <span className="absolute inset-0 animate-pulse-ring rounded-full bg-emerald-400" />
-          <span className="relative grid h-20 w-20 place-items-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/30">
+          <span className="absolute inset-0 animate-pulse-ring rounded-full bg-gold-300" />
+          <span className="relative grid h-20 w-20 place-items-center rounded-full bg-night text-gold-300 ring-1 ring-gold-400/50 shadow-xl">
             <CheckCircle2 className="h-10 w-10" aria-hidden />
           </span>
         </span>
-        <h3 className="mt-6 text-2xl font-bold text-ink">{t("successTitle")}</h3>
+        <h3 className="mt-8 font-display text-3xl font-medium text-night">{t("successTitle")}</h3>
         <p className="mt-2 max-w-sm text-ink-muted">{t("successText")}</p>
         <Button variant="outline" className="mt-6" onClick={() => setStatus("idle")}>
           {t("sendAnother")}
@@ -102,7 +102,7 @@ export function ContactForm() {
       )}
 
       <div className="sm:col-span-2">
-        <Button type="submit" size="lg" disabled={status === "sending"} className="w-full sm:w-auto">
+        <Button type="submit" variant="night" size="lg" disabled={status === "sending"} className="w-full sm:w-auto">
           {status === "sending" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Send className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />}
           {status === "sending" ? t("submitting") : t("submit")}
         </Button>

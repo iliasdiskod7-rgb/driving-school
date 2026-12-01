@@ -1,46 +1,53 @@
-// Auth screens: form on the left, animated brand panel on the right (hidden on small screens).
+// Auth screens (luxe): form on the left (white), night photo panel on the right with serif message and gold checks.
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
-import { HeroIllustration } from "@/components/features/home/HeroIllustration";
+import { ArrowLeft } from "lucide-react";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { Link } from "@/i18n/navigation";
 
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
-  const t = await getTranslations("Auth");
+  const [t, common] = await Promise.all([getTranslations("Auth"), getTranslations("Common")]);
   const points = t.raw("panelPoints") as string[];
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
+    <div className="grid min-h-screen bg-white lg:grid-cols-2">
       <div className="relative flex flex-col px-4 py-6 sm:px-10">
         <div className="flex items-center justify-between">
           <Logo />
           <LanguageSwitcher />
         </div>
-        <main id="main" className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-12">
+        <main id="main" className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-14">
           {children}
         </main>
-        <Link href="/" className="group inline-flex items-center gap-2 self-start text-sm font-medium text-ink-muted hover:text-brand-700">
+        <Link href="/" className="group inline-flex items-center gap-2 self-start text-xs font-semibold uppercase tracking-[0.22em] text-ink-muted transition-colors hover:text-gold-600">
           <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden />
           {t("backToSite")}
         </Link>
       </div>
 
-      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 lg:flex lg:flex-col lg:justify-center lg:px-16">
-        <div aria-hidden className="absolute -right-24 -top-24 h-96 w-96 animate-blob rounded-full bg-accent-400/20 blur-3xl" />
-        <div aria-hidden className="absolute -bottom-32 -left-20 h-96 w-96 animate-blob rounded-full bg-brand-400/30 blur-3xl [animation-delay:-9s]" />
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.08)_1px,transparent_0)] [background-size:28px_28px]" />
+      <aside className="relative isolate hidden overflow-hidden bg-night text-white lg:flex lg:flex-col lg:justify-end lg:p-16">
+        <div aria-hidden className="absolute inset-0 -z-10 animate-slow-zoom">
+          <SiteImage name="homeHero" sizes="50vw" priority className="object-[60%_center]" />
+        </div>
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/70 to-night/20" />
+        <div aria-hidden className="pointer-events-none absolute inset-5 rounded-[1.75rem] border border-gold-300/20" />
 
-        <div className="relative mx-auto w-full max-w-lg">
-          <div className="animate-float rounded-[2rem] bg-white/10 p-2 shadow-2xl ring-1 ring-white/20 backdrop-blur">
-            <HeroIllustration />
-          </div>
-          <h2 className="mt-12 text-3xl font-extrabold leading-tight text-white">{t("panelTitle")}</h2>
-          <p className="mt-3 text-lg text-brand-100">{t("panelText")}</p>
-          <ul className="mt-8 space-y-3">
+        <div className="relative max-w-lg">
+          <p className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.35em] text-gold-300">
+            <span className="h-px w-12 bg-gold-300/60" />
+            {common("siteName")} · {common("siteTagline")}
+          </p>
+          <h2 className="mt-6 font-display text-4xl font-medium leading-[1.15] xl:text-5xl">{t("panelTitle")}</h2>
+          <p className="mt-5 text-lg leading-relaxed text-white/65">{t("panelText")}</p>
+          <ul className="mt-10 border-t border-white/10">
             {points.map((p, i) => (
-              <li key={p} className="flex items-center gap-3 text-brand-50 animate-[fade-in_600ms_ease-out_both]" style={{ animationDelay: `${300 + i * 150}ms` }}>
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-accent-300" aria-hidden />
+              <li
+                key={p}
+                className="flex items-center gap-4 border-b border-white/10 py-4 text-white/80 animate-[fade-in_700ms_ease-out_both]"
+                style={{ animationDelay: `${300 + i * 150}ms` }}
+              >
+                <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-400" aria-hidden />
                 {p}
               </li>
             ))}

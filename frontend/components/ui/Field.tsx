@@ -4,8 +4,8 @@ import { AlertCircle } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 
 const control =
-  "block w-full rounded-xl border bg-white px-4 py-3 text-ink placeholder:text-ink-soft/70 shadow-sm transition-all duration-200 focus:outline-none focus:ring-4";
-const ok = "border-slate-300 focus:border-brand-500 focus:ring-brand-500/15";
+  "block w-full rounded-xl border bg-white px-4 py-3.5 text-night placeholder:text-ink-soft/60 transition-all duration-300 focus:outline-none focus:ring-4";
+const ok = "border-ivory-200 hover:border-gold-300 focus:border-gold-500 focus:ring-gold-400/15";
 const bad = "border-rose-400 focus:border-rose-500 focus:ring-rose-500/15";
 
 interface FieldProps {
@@ -17,9 +17,9 @@ interface FieldProps {
 
 function Label({ htmlFor, label, hint }: { htmlFor: string; label: string; hint?: string }) {
   return (
-    <label htmlFor={htmlFor} className="mb-1.5 flex items-baseline justify-between gap-2 text-sm font-semibold text-ink">
+    <label htmlFor={htmlFor} className="mb-2 flex items-baseline justify-between gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-night">
       {label}
-      {hint && <span className="text-xs font-normal text-ink-soft">{hint}</span>}
+      {hint && <span className="font-display text-xs font-normal normal-case italic tracking-normal text-ink-soft">{hint}</span>}
     </label>
   );
 }
@@ -42,7 +42,7 @@ export function TextField({ label, error, hint, icon, className, ...props }: Fie
     <div className={className}>
       <Label htmlFor={id} label={label} hint={hint} />
       <div className="relative">
-        {icon && <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-soft">{icon}</span>}
+        {icon && <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-500">{icon}</span>}
         <input
           id={id}
           aria-invalid={!!error}
@@ -85,7 +85,7 @@ export function Checkbox({ label, error, className, ...props }: { label: ReactNo
           type="checkbox"
           aria-invalid={!!error}
           aria-describedby={error ? errId : undefined}
-          className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded-md border-slate-300 accent-brand-700"
+          className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded-md border-ivory-200 accent-gold-500"
           {...props}
         />
         <span>{label}</span>

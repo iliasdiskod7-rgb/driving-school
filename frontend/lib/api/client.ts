@@ -77,6 +77,15 @@ export async function apiGetOrNull<T>(path: string): Promise<T | null> {
   }
 }
 
+export async function apiPut<T = void>(path: string, body: unknown): Promise<T> {
+  const res = await send(path, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(body),
+  });
+  return parse<T>(res);
+}
+
 export async function apiPost<T = void>(path: string, body: unknown): Promise<T> {
   const res = await send(path, {
     method: "POST",

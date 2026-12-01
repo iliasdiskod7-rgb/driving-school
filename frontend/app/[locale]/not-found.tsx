@@ -1,25 +1,33 @@
-// Localised 404: a car at a dead-end road sign, with a way back home.
+// Localised 404 (luxe): night scene with light trails, gold serif "404", way back home.
 import { useTranslations } from "next-intl";
-import { Car } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { Logo } from "@/components/layout/Logo";
 import { ButtonLink } from "@/components/ui/Button";
+import { NightRoad } from "@/components/ui/NightRoad";
 
 export default function NotFound() {
   const t = useTranslations("Errors");
   const common = useTranslations("Common");
   return (
-    <main className="relative grid min-h-screen place-items-center overflow-hidden px-4 text-center">
-      <div aria-hidden className="absolute -left-32 top-10 h-96 w-96 animate-blob rounded-full bg-brand-200/60 blur-3xl" />
-      <div className="relative">
-        <p className="bg-gradient-to-br from-brand-500 to-brand-900 bg-clip-text text-[9rem] font-black leading-none text-transparent sm:text-[12rem]">404</p>
-        <div aria-hidden className="relative mx-auto mt-2 h-10 w-72 overflow-hidden rounded-full bg-slate-700">
-          <svg className="absolute inset-x-0 top-1/2 h-1 w-full -translate-y-1/2" preserveAspectRatio="none">
-            <line x1="0" y1="2" x2="100%" y2="2" stroke="#fbbf24" strokeWidth={4} strokeDasharray="20 14" className="animate-road" />
-          </svg>
-          <Car className="absolute -top-0.5 left-1/2 h-9 w-9 -translate-x-1/2 animate-bounce-soft fill-brand-500 text-white" strokeWidth={1.5} />
-        </div>
-        <h1 className="mt-10 text-3xl font-extrabold text-ink">{t("notFoundTitle")}</h1>
-        <p className="mx-auto mt-3 max-w-md text-ink-muted">{t("notFoundText")}</p>
-        <ButtonLink href="/" size="lg" shine className="mt-8">
+    <main className="relative isolate flex min-h-screen flex-col overflow-hidden bg-night px-4 text-white">
+      <NightRoad className="absolute inset-0 -z-10 h-full w-full opacity-70" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-night/90 via-night/60 to-night" />
+      <div aria-hidden className="pointer-events-none absolute inset-4 rounded-[2rem] border border-gold-300/15" />
+
+      <div className="mx-auto w-full max-w-7xl py-8 sm:px-6">
+        <Logo tone="light" />
+      </div>
+      <div className="flex flex-1 flex-col items-center justify-center pb-24 text-center">
+        <p className="bg-gradient-to-b from-gold-100 via-gold-300 to-gold-600 bg-clip-text font-display text-[9rem] font-medium leading-none text-transparent sm:text-[13rem]">404</p>
+        <p className="mt-2 flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.35em] text-gold-300">
+          <span className="h-px w-10 bg-gold-300/60" />
+          {common("siteTagline")}
+          <span className="h-px w-10 bg-gold-300/60" />
+        </p>
+        <h1 className="mt-8 font-display text-4xl font-medium sm:text-5xl">{t("notFoundTitle")}</h1>
+        <p className="mx-auto mt-4 max-w-md text-lg text-white/60">{t("notFoundText")}</p>
+        <ButtonLink href="/" variant="gold" size="lg" shine className="mt-12">
+          <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" aria-hidden />
           {common("backHome")}
         </ButtonLink>
       </div>

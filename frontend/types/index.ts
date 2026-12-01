@@ -5,3 +5,4 @@ export * from "./contact";
 export * from "./course-package";
 export * from "./faq";
 export * from "./license-category";
+export * from "./student";

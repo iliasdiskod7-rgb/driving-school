@@ -28,6 +28,26 @@ const config: Config = {
           500: "#f59e0b",
           600: "#d97706",
         },
+        // Luxe palette (home page first, then the rest of the site)
+        night: {
+          DEFAULT: "#070b17",
+          900: "#0b1124",
+          800: "#111a33",
+          700: "#1a2547",
+        },
+        gold: {
+          100: "#f6efe0",
+          200: "#eadbb8",
+          300: "#dcc493",
+          400: "#c9a96e",
+          500: "#b8935a",
+          600: "#97743f",
+        },
+        ivory: {
+          DEFAULT: "#faf7f2",
+          100: "#f4efe6",
+          200: "#e9e1d3",
+        },
         ink: {
           DEFAULT: "#0f172a",
           muted: "#475569",

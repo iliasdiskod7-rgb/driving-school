@@ -1,5 +1,6 @@
 "use client";
-// Public header: transparent over the hero, turns solid/blurred after scrolling. Mobile slide-down menu.
+// Public header: transparent over the hero (light text over the dark home hero), turns solid/blurred after scrolling.
+// Mobile slide-down menu.
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
@@ -33,6 +34,9 @@ export function Header({ user }: { user: AuthUser | null }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Every public page opens with a dark hero, so the header uses light text until the user scrolls.
+  const dark = !scrolled && !open;
+
   return (
     <header
       className={cn(
@@ -41,7 +45,7 @@ export function Header({ user }: { user: AuthUser | null }) {
       )}
     >
       <Container className={cn("flex items-center justify-between transition-all duration-300", scrolled ? "h-16" : "h-20")}>
-        <Logo />
+        <Logo tone={dark ? "light" : "dark"} />
 
         <nav className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => {
@@ -52,8 +56,11 @@ export function Header({ user }: { user: AuthUser | null }) {
                 href={item.href}
                 className={cn(
                   "relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
-                  active ? "text-brand-700" : "text-ink-muted hover:text-ink",
-                  "after:absolute after:inset-x-3.5 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand-500 after:transition-transform after:duration-300 hover:after:scale-x-100",
+                  dark
+                    ? active ? "text-gold-300" : "text-white/75 hover:text-white"
+                    : active ? "text-night" : "text-ink-muted hover:text-night",
+                  "after:absolute after:inset-x-3.5 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100",
+                  dark ? "after:bg-gold-300" : "after:bg-gold-500",
                   active && "after:scale-x-100",
                 )}
               >
@@ -64,15 +71,15 @@ export function Header({ user }: { user: AuthUser | null }) {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <LanguageSwitcher />
+          <LanguageSwitcher tone={dark ? "dark" : "light"} />
           {user ? (
             <UserMenu user={user} />
           ) : (
             <>
-              <Link href="/login" className="text-sm font-semibold text-ink-muted transition-colors hover:text-brand-700">
+              <Link href="/login" className={cn("text-sm font-semibold transition-colors", dark ? "text-white/80 hover:text-gold-300" : "text-ink-muted hover:text-gold-600")}>
                 {t("login")}
               </Link>
-              <ButtonLink href="/pre-registration" shine>
+              <ButtonLink href="/pre-registration" variant={dark ? "gold" : "night"} shine>
                 {t("preRegistration")}
               </ButtonLink>
             </>
@@ -81,7 +88,7 @@ export function Header({ user }: { user: AuthUser | null }) {
 
         <button
           type="button"
-          className="grid h-10 w-10 place-items-center rounded-full text-ink transition-colors hover:bg-slate-100 lg:hidden"
+          className={cn("grid h-10 w-10 place-items-center rounded-full transition-colors lg:hidden", dark ? "text-white hover:bg-white/10" : "text-ink hover:bg-slate-100")}
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? t("closeMenu") : t("openMenu")}
@@ -105,7 +112,7 @@ export function Header({ user }: { user: AuthUser | null }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 text-base font-medium text-ink hover:bg-brand-50"
+                className="rounded-xl px-3 py-3 font-display text-lg text-night hover:bg-ivory"
               >
                 {t(item.key)}
               </Link>
@@ -119,7 +126,7 @@ export function Header({ user }: { user: AuthUser | null }) {
                   <Link href="/login" onClick={() => setOpen(false)} className="text-sm font-semibold text-ink-muted">
                     {t("login")}
                   </Link>
-                  <ButtonLink href="/pre-registration" onClick={() => setOpen(false)}>
+                  <ButtonLink href="/pre-registration" variant="night" onClick={() => setOpen(false)}>
                     {t("preRegistration")}
                   </ButtonLink>
                 </div>

@@ -1,7 +1,13 @@
 namespace DrivingSchool.Application.Features.Appointments;
 
-/// <summary>Booking details.</summary>
-public sealed record AppointmentDto
-{
-    // TODO: properties
-}
+/// <summary>A practical-lesson booking as the student sees it. CanCancel = still ≥ 24 h away and not cancelled/completed.</summary>
+public sealed record AppointmentDto(
+    Guid Id,
+    DateTime StartsAt,
+    DateTime EndsAt,
+    string Status,
+    string InstructorName,
+    string? VehicleName,
+    string? MeetingPoint,
+    bool CanCancel,
+    string? CancellationReason);

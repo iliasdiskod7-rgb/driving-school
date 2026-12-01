@@ -1,7 +1,4 @@
 namespace DrivingSchool.Application.Features.Appointments;
 
-/// <summary>Cancellation with reason.</summary>
-public sealed record CancelAppointmentRequest
-{
-    // TODO: properties
-}
+/// <summary>Optional reason for cancelling a booking.</summary>
+public sealed record CancelAppointmentRequest(string? Reason);

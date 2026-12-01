@@ -19,8 +19,8 @@ export default async function ResetPasswordPage({ params, searchParams }: Props)
   return (
     <>
       <div className="animate-[fade-in_500ms_ease-out]">
-        <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{t("reset.title")}</h1>
-        <p className="mt-2 text-ink-muted">{t("reset.subtitle")}</p>
+        <h1 className="font-display text-4xl font-medium leading-tight tracking-tight text-night sm:text-5xl">{t("reset.title")}</h1>
+        <p className="mt-4 text-lg text-ink-muted">{t("reset.subtitle")}</p>
       </div>
       <div className="mt-10">
         <ResetPasswordForm email={email} token={token} />

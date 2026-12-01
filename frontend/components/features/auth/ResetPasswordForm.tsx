@@ -41,12 +41,12 @@ export function ResetPasswordForm({ email, token }: { email?: string; token?: st
   if (state === "done") {
     return (
       <div className="text-center animate-[fade-in_400ms_ease-out]">
-        <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/30">
+        <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-night text-gold-300 ring-1 ring-gold-400/50 shadow-xl">
           <CheckCircle2 className="h-10 w-10" aria-hidden />
         </span>
-        <h2 className="mt-6 text-2xl font-bold text-ink">{t("reset.doneTitle")}</h2>
+        <h2 className="mt-8 font-display text-3xl font-medium text-night">{t("reset.doneTitle")}</h2>
         <p className="mt-2 text-ink-muted">{t("reset.doneText")}</p>
-        <ButtonLink href="/login" size="lg" className="mt-8">
+        <ButtonLink href="/login" variant="night" size="lg" className="mt-10">
           {t("login.submit")}
         </ButtonLink>
       </div>
@@ -57,7 +57,7 @@ export function ResetPasswordForm({ email, token }: { email?: string; token?: st
     return (
       <div className="space-y-6">
         <FormAlert message={t("reset.invalidLink")} />
-        <Link href="/forgot-password" className="font-semibold text-brand-700 hover:underline">
+        <Link href="/forgot-password" className="font-semibold text-night underline decoration-gold-400 decoration-1 underline-offset-4 transition-colors hover:text-gold-600">
           {t("reset.requestNew")}
         </Link>
       </div>
@@ -69,7 +69,7 @@ export function ResetPasswordForm({ email, token }: { email?: string; token?: st
       <FormAlert message={alert} />
       <PasswordField label={t("password")} autoComplete="new-password" autoFocus showStrength value={password} onChange={(e) => { setPassword(e.target.value); setErrors((s) => ({ ...s, password: undefined })); }} error={errors.password} />
       <PasswordField label={t("confirmPassword")} autoComplete="new-password" value={confirm} onChange={(e) => { setConfirm(e.target.value); setErrors((s) => ({ ...s, confirm: undefined })); }} error={errors.confirm} />
-      <Button type="submit" size="lg" disabled={state === "busy"} className="w-full">
+      <Button type="submit" variant="night" size="lg" disabled={state === "busy"} className="w-full">
         {state === "busy" && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />}
         {state === "busy" ? t("reset.submitting") : t("reset.submit")}
       </Button>
